@@ -26,3 +26,7 @@ Floating point, time-limited, 2026-12-25. Evidence only.
 | 0.1 | 2.9987 | 2.9987 | 2.9973 |
 | 0.3 | 2.9928 | 2.9923 | 2.9831 |
 | 0.6 | 2.9858 | 2.9841 | 2.9583 |
+
+**Theorem 7:** its hypothesis holds for 1,382 of 1,389 tested packings without a stand-in, and for 879 of 881 with total at least 2.95. See `OPEN.md`.
+
+**Lemma 8:** 400,000 random cases, no violation.

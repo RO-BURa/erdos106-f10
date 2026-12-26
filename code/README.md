@@ -16,4 +16,19 @@ Numerical searches in floating point. They need Python 3 with numpy and scipy an
 | `enter.py` | random test of Theorem 9 (300,000 cases each, no failure) |
 | `shape10.py` | the table of intrusions in `OPEN.md` |
 | `adj.py` | largest totals for two adjacent corners without a stand-in |
+| `adjlook.py` | the same, with the coordinates |
+| `steps14.py`, `corner.cpp` | Theorem 14: all inequalities of the proof on grids, and a random search for Lemma 15. Compile with `g++ -O3 -o corner corner.cpp` |
+| `stand16.py` | how often Theorem 16 and Corollary 18 apply; ten minutes at most |
+| `several.py` | checks of Lemma 19 and Theorem 20 |
 | `offset.py`, `vertex.py`, `lines2.py` | tests of Theorems 12 and 13; run `shape10.py` first |
+| `walls.py` | random tests of Theorems 9, 11 and 24, and the constants in Theorem 25; about a minute |
+| `pairs.py` | random test of Theorem 26 and its constants; about a minute |
+| `cover.py`, `middle.py` | random tests of Theorem 40: covers by paths, and the bound itself; some minutes, needs scipy |
+| `shapes.py` | the tables of labels of Theorem 39, and the largest total that line sums, one path of four per axis and the areas allow when all tilts are 0; some minutes, floating point |
+| `free_corners.py` | random test of Lemma 38b with 60,000 pairs of tilted squares; needs shapely, a few minutes |
+| `corner_sum.py` | the inequalities in two variables for Theorem 38, on whole rectangles; under a minute. Unlike the other files this one is part of a proof |
+| `grid_points.py` | Theorem 36 on random upright squares and on the packing of 17 squares; under a minute |
+| `chains.py` | how up to three chains of four squares can overlap, and the largest total that the areas allow (Theorem 35); under a minute |
+| `crowded.py` | finds the lines of Theorem 34 in the packing of 17 squares, exact fractions; instant |
+| `centre.py` | the bounds of Theorem 29 on grids; about a minute |
+| `hits.cpp` | Theorem 32 with the area bounds, for two and three tilted squares |

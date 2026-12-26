@@ -2,52 +2,73 @@
 
 Prepared by AI Assistant, 2026-12-25.
 
+## Why only k = 3
+
+The general conjecture f(k² + 1) = k is **false for every k ≥ 4**. The first counterexample, 17 squares with total 4.000124, was published in July 2026 by C. Silverstein ([repository](https://github.com/Sprite143/erdos-106-counterexample)); see also [problem 106](https://www.erdosproblems.com/106). k(f(k² + 1) − k) does not decrease in k, so it fails for all larger k too. f(2) = 1 and f(5) = 2 are known. According to the problem page it is not known whether f(10) = 3. So k = 3 is the only open case.
+
+The search in `small/grid.py` found such a packing independently, but later. `small/seventeen.py` checks it with exact fractions: 17 squares, one of them tilted, total 4.000046. The upper two of the four rows are not needed for the idea: a row of four squares has enough room to pay for the tilt, a row of three has not.
+
+**Consequence for proofs.** An argument that works for every k cannot prove total ≤ k, not even with one small tilted square. This explains why Theorems 3 to 14 stop at two adjacent corners. A proof has to use k = 3, as Theorems 21, 35 and 37 do.
+
+## Two or more tilted squares near the grid
+
+Any eight upright squares have total at most 8/3. So with two tilted squares a total above 3 needs p₁ + p₂ > 1/3: they cannot both be small. The natural candidate is one small tilted square in a 3 × 3 grid whose nine squares are tilted a little too. To first order in p this is again a linear problem (`small/tiltgrid.py`). At all tested tilts its maximum is reached with the nine squares upright, with the same negative value as in Theorem 21. So this gives no packing above 3. This is numerical. Tilting one of the nine squares by the angle θp costs at least about 0.3·t·θ·p for a small square with tilt t (`small/tilt_margin.py`, lower values at t = 0.03, 0.1, 0.3, 0.785: 0.009, 0.037, 0.131, 0.253). The cost goes to 0 with t, so second order terms matter when the small square is almost upright. By Theorem 30 a proof of this case, with error terms, would show that every packing of ten squares with total above 3 has a smallest side above some explicit constant.
+
 ## The remaining step
 
-Ten squares, exactly one tilted. Show that Theorem 3 or Theorem 7 applies, or that the total is at most 3 for another reason.
+One tilted square is settled: by Theorem 37 the total is at most 3. **Open are two or more tilted squares.** The bounds there are 3.0770 for two, 3.1089 for three, 3.1345 for four, and 3.1516 for any number.
 
-A search collected 13,182 packings without a stand-in. For 1,389 of them, the 700 with the largest totals and random others, the hypothesis of Theorem 7 was tested directly:
+What is known about a counterexample with any tilts:
 
-| Total at least | Tested | Theorem 7 does not apply |
-|---|---|---|
-| 2.90 | 946 | 3 |
-| 2.95 | 881 | 2 |
-| 2.99 | 739 | 0 |
-| 2.999 | 186 | 0 |
+- it has a vertical and a horizontal line that count at least four squares each (Theorem 34);
+- no five squares have pairwise disjoint projections on an axis, and any two chains of four have a common square (Theorem 35);
+- if the smallest side is at most 0.007, the other nine squares form a 3 × 3 pattern (Theorem 30);
+- inequality (19) in Theorem 36 holds for any tilts. So there are offsets for which some grid point lies in the upright copies Q of two squares.
 
-In all, it applies to 1,382 of 1,389. The largest total among the other seven is 2.95985. This is evidence from floating point searches, not a proof.
+**Two tilted squares.** The list of cases of Theorem 37 can be made in the same way, with two copies Q. For fixed tilts all conditions are still linear, also the separation of the two tilted squares. But there are two tilts instead of one, so the check needs polynomials in two variables on rectangles, and the cases near the 3 × 3 table, which Theorem 21 settles for one tilted square with exact fractions, need a new treatment. A test with fixed tilts (0.4 and 0.3) found no packing above 3 in the part that was finished, but one pair of tilts would take several hours, and a proof needs all pairs. Asking only for a bound a little above 3, or adding the area, hardly makes it faster. So the list has to be shortened by hand first.
 
-By Theorem 9 only packings are left in which squares enter P's box at two adjacent corners or at three or four corners, or more than two squares enter at two opposite corners.
+**Shapes, as for five squares.** The proof for five squares orders every pair of squares on one axis and shows that one of five small shapes must occur. Theorem 39 is the first step of this for ten squares and any tilts. There are 3,864 tables of ten labels without gaps, up to exchanging the axes. With only the sums along rows, columns and one path of four per axis, and the areas, 162 of them have total at most 3 at tilt 0 (`code/shapes.py`, floating point). For the others these inequalities allow up to 3.12. So the positions have to be used too, and for tilted squares also the loss in the middle of a path. What is missing is a short list of shapes that covers all tables, each with its own proof.
 
-Two things are missing.
+Theorem 40 shows which graphs are hard for small tilts. Let W be the smallest weight of paths that cover all ten squares in the given graphs. Then W ≤ 3. In 90,000 random graphs W was either exactly 3 (1.5% of them) or at most 47/16. If this gap is real, the total is at most 141/16 + (four largest s(u − 1)) in units of 1/3 for all graphs with W < 3, and that is below 9 when the four values add up to less than 3/16. So for small tilts only the graphs with W = 3 are left, for any number of tilted squares. The gap is an observation, not a theorem.
 
-1. **The rows.** If the k² − 1 other upright squares have sides above 1/(k + 1), no line meets more than k of them, so they split into k rows. The row with room for P and e has to be found. For small squares there is no argument yet.
-2. **Large intrusions and other places for e.** Lemma 8 covers small intrusions and e in a corner of P's gap.
+**Small tilts, any number of tilted squares.** By Corollary 42a two kinds of upright packings are left as possible limits of counterexamples with small tilts.
 
-A second search looked at packings without a stand-in, with total at least 2.9 and eight squares above 1/4. Here e is the smallest square, and "room" means that a gap around P has length at least p + e.
+- *Type (0), the grid with a tiny tenth square of size e.* Let t be the largest tilt of the nine others. To first order in e and t the largest possible change of the total is min(0, e − t) in units of 1/3, for the tenth square at a corner, at a wall or at an inner crossing (`extremal/nearzero.py`, an integer program in floating point). So the total goes down if e < t. For e ≥ t the first order is 0 and the next orders decide.
+- *Type (B).* Settled for k = 3 by Theorem 48: no counterexample is close to one of these packings.
 
-| Intrusion into P's box | Room | No room |
-|---|---|---|
-| at most p(u − 1)²/2 at every side | 2,859 | 9 |
-| larger | 72 | 191 |
+**Where k = 3 and k = 4 differ.** Take type (0) again, let τ be the tilt of the tiny square, and measure everything in units of its size e. To first order this is a linear problem with choices, also when the nine (or sixteen) other squares may tilt (`extremal/nearzero_tilted.py`, floating point). The largest change of the total, divided by e:
 
-So nearly all open cases have a large intrusion. The largest total found without room is 2.98969, with e far away from P.
+| τ (radian) | k = 3, corner or wall | k = 3, inner crossing | k = 4, inner crossing (1, 1) or (2, 1) |
+|---|---|---|---|
+| 0.05 | −0.00113 | −0.00010 | **+0.00029** |
+| 0.15 | −0.00839 | −0.00212 | **+0.00092** |
+| 0.30 | −0.02515 | −0.01265 | −0.00256 |
+| 0.50 | −0.04696 | −0.04132 | −0.01871 |
+| π/4 | −0.06066 | −0.06066 | −0.06066 |
 
-**Two entering squares at adjacent corners, no stand-in.** Largest totals found for ten squares, by a directed search:
+So for k = 4 a tiny square with a small tilt at an inner crossing gives a total above k, and for k = 3 it does not. The best tilt of all other squares was 0 in every case, so tilting them did not help. The same with exact trigonometry (`extremal/exact_near_grid.py`): for e = 0.03, 0.1, 0.2 and τ = 0.03, 0.08, 0.15, 0.3 the total is below 3 in all 36 cases for k = 3, and it is above 4 for k = 4 when τ ≤ 0.15. In no case did a search over the tilts of the other squares improve the total. This test finds the counterexamples for k = 4, so it is better evidence than the random searches. For k = 3 the first-order statement is now proved for every τ > 0 (Theorem 44).
 
-| Tilt (rad) | p ≥ 0.03 | p ≥ 0.2 |
-|---|---|---|
-| 0.1 | 2.9975 | 2.9965 |
-| 0.3 | 2.9934 | 2.9834 |
-| 0.7 | 2.9881 | 2.9737 |
+What is missing:
 
-Here the loss is about proportional to the tilt, while the excess that Theorem 11 leaves is quadratic. So this case should be within reach. What is missing is a lower bound for the loss.
+- type (0) with τ → 0. Theorem 44 settles all places for k = 3 when the tilt τ of the tiny square stays away from 0. For τ → 0 the margin at an inner crossing is only of the order τ³. Also, the size e of the tiny square can be about as large as the tilt t of a neighbour, and the first-order change is 0. A search with exact trigonometry (`extremal/wedge.py`, e = 0.04, t between 0.6e and 1.1e at the start) found that the total always goes down there, by at least about 0.1e² (units of 1/3), for k = 2 and 3;
 
-**Theorem 13.** Its hypotheses were tested on 4,000 packings without a stand-in: the 1,500 with the largest totals and 2,500 random others. Part (a) was never contradicted. Part (b) settles 3,125 of them, all 124 with total at least 2.998, and 805 of the 867 with total at least 2.99. The rest mostly fail because the other lines of the offset do not meet enough squares.
+**Fewer cases.** The bound "sides on a grid line add up to at most 3" alone settles about half of the cases of Theorem 37. A better argument by hand could make the list much shorter. This would also help for a check in Lean.
 
-**A warning about Theorem 12.** Its condition is met by all 12,502 packings that were tested. This is weak evidence: the inequality comes from an identity for the total by dropping terms that are never negative, and all tested packings have total at most 3 anyway. It is useful only together with a geometric lower bound for the empty length.
+## Five or more tilted squares
 
-## A packing that needs Theorem 7
+Corollary 26b gives 3.1516 for all packings of ten squares. Theorem 25 settles the case that all squares are tilted by at least 16.9° against the walls. The open cases mix upright or nearly upright squares with tilted ones.
+
+Bounds for k = 3, if J squares are upright and all others are tilted by at least the given angle. This is the better one of Theorem 24 (at least 3.0981, because sides above 1/2 were treated separately) and Theorem 26, evaluated in floating point:
+
+| Tilt at least | J = 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|
+| 10° | 3.0981 | 3.1043 | 3.1241 | 3.1411 | 3.1490 | 3.1516 |
+| 20° | 3.0981 | 3.0981 | 3.0981 | 3.1267 | 3.1376 | 3.1425 |
+| 45° | 3 | 3.0981 | 3.0981 | 3.1129 | 3.1244 | 3.1320 |
+
+**Where Theorem 26 loses.** The bound of Corollary 26a would need sides near 0.315 and tilts near 3°. Then the squares fill the unit square almost completely, and most lines cross three or four gaps, not two. Also 2n pairs is the bound for any planar graph, while ten squares of nearly equal size have fewer neighbours on the lines that count. Horizontal and vertical gaps were averaged, not added, because a gap at a corner is seen from both directions. Each of these points should lower the bound further.
+
+## A packing with one tilted square and total close to 3
 
 Tilt 0.035 radian, total 2.99980, rounded coordinates. It has no stand-in, and its sides cannot be scheduled as in Theorem 1 in any way.
 

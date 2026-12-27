@@ -100,6 +100,7 @@ class Fam:
                                     if abs(lo[o][i]-hi[o][last])<T:need.append(((min(i,last),max(i,last)),1-a))   # must be separated along the other axis
                                     else:f.append(nm('E',o,last,i,-1))
                             last=i;btw=[]
+                        J=[j+(tuple(v),tuple(u)) for j in J]
                         s.cov.append((frozenset(seq),tuple(J),s.facts(f),tuple(need)))
     def covers(s,ori,ban,maxn=10):
         ok=[c for c in s.cov if not c[2]&ban and all(ori.get(q)==a for q,a in c[3])];m=len(ok);out=[];cuts=[]
@@ -125,15 +126,17 @@ class Fam:
             cuts.append(cs)
         return out
     def scen(s,J):
-        a,v,u,up,b=J;good=(1 if up else -1)*(1 if a==0 else -1)
-        for m in(b if b else (v,u)):
-            for sv in(1,-1):
-                for su in(1,-1):
-                    if (m==v and sv!=-good) or (m==u and su!=-good):continue
-                    yield m,sv,su,good
+        a,v0,u0,up,b,VV,UU=J;good=(1 if up else -1)*(1 if a==0 else -1)
+        for m in(b if b else (v0,u0)):          # the square whose tilt gives the slope at the bend
+            for v in VV:                        # the gap of every pair, not only of the two squares next to the bend
+                for u in UU:
+                    for sv in(1,-1):
+                        for su in(1,-1):
+                            if (m==v and sv!=-good) or (m==u and su!=-good):continue
+                            yield m,sv,su,good,v,u
     def cone(s,J,lam,sc,ori,ban):
         """smallest possible worst value over the vertices"""
-        m,sv,su,good=sc;a,v,u,up,b=J;R=[r for r in s.R+(s.extra() if s.more else []) if not r[2]&ban and (r[3] is None or ori.get(r[3][0])==r[3][1])];N=len(R)
+        m,sv,su,good,v,u=sc;a,_,_,up,b=J[:5];R=[r for r in s.R+(s.extra() if s.more else []) if not r[2]&ban and (r[3] is None or ori.get(r[3][0])==r[3][1])];N=len(R)
         oth=[q for q in b if q!=m];nv=N+1+2+len(oth)   # mu, nu (sum d), alpha_v, alpha_u, beta
         fx=np.zeros(4*n);fx[4*u+a]+=1;fx[4*u+2]-=.5;fx[4*v+a]-=1;fx[4*v+2]-=.5
         # w = fx.z + s_u/2 su t_u + s_v/2 sv t_v ; fx - sum mu fx_r + nu*sum d = 0

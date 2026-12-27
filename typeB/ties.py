@@ -3,6 +3,7 @@ For every choice of the axes at the corner contacts: a cover such that for every
  (a) coefficient 0 for the tilts of all other squares, (b) the first-order inequalities give g_U <= -kappa*tau and g_U <= -eps*|l_i| + C*tau for all i."""
 import sys;exec(open('families.py').read().split("if __name__=='__main__':\n    TL")[0].replace("ARG=list(sys.argv)","ARG=['x','3']"))
 import pickle
+np.seterr(all='ignore')
 from scipy.optimize import linprog
 class Obj:pass
 def fam(V):
@@ -14,7 +15,7 @@ def fam(V):
     s.cover();return s
 EPSL=.02
 def tiecheck(s,J,lam,sc,ori,which=None):
-    m,sv,su,good=sc;a,v,u,up,b=J
+    m,sv,su,good,v,u=sc;a,_,_,up,b=J[:5]
     R=[r for r in s.R+s.extra() if r[3] is None or ori.get(r[3][0])==r[3][1]];N=len(R);V=s.V;nV=len(V)
     if b:return None
     fx=np.zeros(4*n);fx[4*u+a]+=1;fx[4*u+2]-=.5;fx[4*v+a]-=1;fx[4*v+2]-=.5
@@ -49,6 +50,20 @@ def tiecheck(s,J,lam,sc,ori,which=None):
         g=np.zeros(4*n)
         for i in range(n):g[4*i]=f[3*i];g[4*i+1]=f[3*i+1];g[4*i+2]=f[3*i+2]-.5*(f[3*i]+f[3*i+1])
         return g
+    # levers: heights of corners of a square j at a contact with U change with t_j ; coefficient 0 for all other tilts is wanted at the grid
+    gr=[p for p in V if p[2::3].min()<1e-9];LEV=np.zeros((n,N))
+    if gr:
+        for q,r in enumerate(R):
+            if m not in r[1] or len(r[1])<2:continue
+            j=[i for i in r[1] if i!=m][0];ax=0 if any(abs(r[0][4*i])>.5 for i in(m,j)) else 1;o_=1-ax
+            cf=r[1][m][3*m+o_]*-1                       # tm = cf*(y-yc), yc has coefficient 1 at 3m+o
+            y=r[1][m]/cf;y[3*m+o_]+=1;y[3*m+2]+=.5     # functional of the height
+            lo_=np.zeros(3*n);lo_[3*j+o_]=1;hi_=lo_.copy();hi_[3*j+2]=1
+            if np.abs(y-lo_).max()<1e-9 or np.abs(y-hi_).max()<1e-9:
+                mleft=r[0][4*m+ax]>0                   # U before j along the axis (reversed rows have the other sign, handled by position)
+                pc=V.mean(0);mleft=pc[3*m+ax]+pc[3*m+2]/2<pc[3*j+ax]+pc[3*j+2]/2
+                lev=(-.5 if mleft else .5) if ax==0 else (.5 if mleft else -.5)
+                LEV[j,q]=-cf*lev                       # change of the coefficient c_m per t_j and multiplier
     TL=np.zeros((3*n,4*n))
     for q in range(3*n):e=np.zeros(3*n);e[q]=1;TL[q]=tolocal(e)
     cU,kU=cof(m);G=-good*lam*(cU@TL);gk=-good*lam*(kU@TL);h=np.zeros(3*n);h[3*m+2]=-.5;gk=gk+h@TL    # g_U = mu.G + gk
@@ -60,6 +75,15 @@ def tiecheck(s,J,lam,sc,ori,which=None):
             if i is not None:x[:N]+=sg*EPSL*(co@TL)[:,q];c0+=sg*EPSL*(cn@TL)[q]
             x[o:o+N+1]-=F0[:,q];x[o+N+1]-=-fx[q]
             Ae.append(x);be.append(-c0)
+        if gr:             # no lever of the other tilts left (or the right sign, if the sign is known)
+            p=gr[0]
+            for j in range(n):
+                if j==m:continue
+                x=np.zeros(tot);x[:N]=-good*lam*LEV[j]
+                for q,r in enumerate(R):
+                    if j in r[1]:x[o+q]-=r[1][j]@p
+                if j in(u,v):sj=su if j==u else sv;x[o+N+1]+=.5*p[3*j+2]*sj;Au.append(sj*x);bu.append(0)
+                else:Ae.append(x);be.append(0)
         if i is None:      # tau: 0 + sum nu*T(p) >= kappa  for the test:  g <= sum nu*(row.z) - kappa tau ;  row.z + T tau <= 0
             for p in V:
                 x=np.zeros(tot)

@@ -27,7 +27,7 @@ def setup(P,k):
                             vv,uu=(last,i) if last in v else (i,last)
                             J.append((a,vv,uu,last in v,tuple(btw)))      # jump towards larger coordinate if last in v
                         last=i;btw=[]
-                    C.append((frozenset(seq),tuple(J),a))
+                    J=[j+(tuple(v),tuple(u)) for j in J];C.append((frozenset(seq),tuple(J),a))
     return n,lo,hi,s,C
 def geom(P,k,ori):
     """first-order constraints A z<=0; z=(dx,dy,d,t) per square"""
@@ -62,17 +62,18 @@ def qp(P,k,ori,obj,eq,ineq):
     return -s.obj_val,np.array(s.x)
 def gaprow(P,J,sv,su):
     """w = left side of U - right side of V at the centres, + s/2|t|"""
-    a,v,u,up,b=J;r=np.zeros(4*len(P));r[4*u+a]+=1;r[4*u+2]-=.5;r[4*v+a]-=1;r[4*v+2]-=.5;r[4*u+3]+=su*P[u][2]/2;r[4*v+3]+=sv*P[v][2]/2;return r
+    a,v,u,up,b=J[:5];r=np.zeros(4*len(P));r[4*u+a]+=1;r[4*u+2]-=.5;r[4*v+a]-=1;r[4*v+2]-=.5;r[4*u+3]+=su*P[u][2]/2;r[4*v+3]+=sv*P[v][2]/2;return r
 def value(P,k,ori,lam):
     """lam: list (weight, jumps). returns the worst value over the scenarios (only one jump term), or None"""
     Js=[(l,J) for l,js in lam for J in js]
     if not Js:return -1,None
     if len({J for l,J in Js})>1:return None,None
-    l=sum(l for l,J in Js);J=Js[0][1];a,v,u,up,b=J;n=len(P);best=(-9,None)
+    l=sum(l for l,J in Js);J=Js[0][1];a,v0,u0,up,b,VV,UU=J;n=len(P);best=(-9,None)
     good=1 if (up if a==1 else not up) else -1
     # moving along the axis a towards larger coordinate while going up (a=0): favourable counterclockwise; exchanged axes: the other way
-    good=(1 if up else -1)*(1 if a==0 else -1);cand=b if b else (v,u)
-    for m in cand:
+    good=(1 if up else -1)*(1 if a==0 else -1);cand=b if b else (v0,u0)
+    for m,v,u in itertools.product(cand,VV,UU):       # the gap of every pair on the path
+        J=(a,v,u,up,b)
         for sv in(1,-1):
             for su in(1,-1):
                 e=np.zeros(4*n);e[4*m+3]=1;ine=[];f=np.zeros(4*n);f[4*v+3]=-sv;ine.append((f,0));f=np.zeros(4*n);f[4*u+3]=-su;ine.append((f,0));w=gaprow(P,J,sv,su);ine.append((-w,0))

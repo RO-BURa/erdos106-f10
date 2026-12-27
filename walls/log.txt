@@ -1,0 +1,10 @@
+J 0 theta 10.1 w in [.12,.14]: closed margin 5.50e-04
+J 1 theta 12.4 w in [.13,.16]: boxes 51 closed smallest margin 6.77e-04
+J 2 theta 15 w in [.14,.18]: boxes 670 closed smallest margin 2.69e-05
+J 3 theta 19 w in [.16,.2]: boxes 6548 closed smallest margin 2.17e-06
+J 4 theta 32 w in [.2,.22]: boxes 34468 closed smallest margin 1.02e-06
+half coverage: largest (covered - bound) -0.0019
+one strip per square: violations 0
+area formula: largest error 3.3e-16, chord formula: 2.4e-10
+common square: largest (bound - area) -5.4e-09
+with crossing squares: largest (covered - bound) -0.0128, largest excess in units of q^2 cot rho: -0.172 (bound 1.25)

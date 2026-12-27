@@ -580,7 +580,7 @@ If y > k², then ⌈y⌉ ≥ k² + 1 = n, so y ≤ z². Hence y ≤ max(k², z²
 
 (a) z = k/c. (b) z = k. ∎
 
-For ten parallel squares, (a) for t ≤ 16.9° and Theorem 25 for the rest give **total ≤ 3/cos 16.9° < 3.136 for every common tilt, and total ≤ 3 from 16.9° on**.
+For ten parallel squares, (a) for t ≤ 16.9° and Theorem 25 for the rest give total ≤ 3/cos 16.9° < 3.136 for every common tilt. Theorem 52 improves this to **total ≤ 3 for every common tilt**.
 
 **Corollary 27a.** If all tilts differ from t by at most η, then total ≤ (cos η + sin η)·B, where B is any bound for k² + 1 squares of tilt t. (Every square contains one of tilt t whose side is smaller by at most this factor.) For t = 0, B = k. So a total above k needs a square whose tilt t′ has cos t′ + sin t′ ≥ total/k.
 
@@ -877,7 +877,7 @@ For θ = 1 this is the old statement. The gain at a single side is never a probl
 |---|---|---|---|
 | total | **3.0770** | **3.1089** | **3.1345** |
 
-(Theorem 29 gave 3.1290 and 3.1468 for N = 2 and 3, and Corollary 26b gives 3.1516 for all N.)
+(Theorem 29 gave 3.1290 and 3.1468 for N = 2 and 3, and Corollary 39a gives 3.1440 for all N.)
 
 *Proof.* Units of 1/3, total 9 + E, notation as in Theorem 29. Replace every tilted square except one by the upright square of side Kⱼ/uⱼ inside it. By Theorem 37 the new total is at most 9. This is the first claim. The mean over the N choices is
 
@@ -927,21 +927,25 @@ By hand, for ten squares with any tilts. This carries the method of the proof fo
 
 Units of 1/3. The projection of square i to an axis has length sᵢuᵢ.
 
-**Pairs.** For two disjoint squares A and B there is an axis on which the projections of A and B together span at least a + b, measured from the start of the one with the smaller centre to the end of the other.
+For a square of side s put β = (s/2)(u + 1/u) ≥ s. For an upright square β = s, and at 45° it is 1.06s.
+
+**Pairs.** For two disjoint squares A and B there is an axis on which the projections of A and B together span at least β_A + β_B ≥ a + b, measured from the start of the one with the smaller centre to the end of the other.
 
 *Proof.* Take a separating line with normal (cos ψ, sin ψ), after reflections with 0 ≤ ψ ≤ 90° and B on the upper side. Let X and Y be the lengths from the start of A to the end of B on the two axes, and α = cos ψ/(cos ψ + sin ψ). Write u(ψ) = |cos ψ| + |sin ψ|. The centres differ along the normal by at least (a·u(ψ − t_A) + b·u(ψ − t_B))/2, and u(ψ) ≤ u(t)·u(ψ − t). So
 
-  αX + (1 − α)Y ≥ (a/2)(u_A + 1/u_A) + (b/2)(u_B + 1/u_B) ≥ a + b.
+  αX + (1 − α)Y ≥ (a/2)(u_A + 1/u_A) + (b/2)(u_B + 1/u_B) = β_A + β_B.
 
-So X ≥ a + b or Y ≥ a + b. If the centre of B is before the centre of A on that axis, exchange them there. This makes the length larger. ∎
+So X or Y is at least β_A + β_B. If the centre of B is before the centre of A on that axis, exchange them there. This makes the length larger. ∎
 
 Choose one such axis for every pair, and draw an arrow from the square with the smaller centre to the other one. This gives two graphs G_x and G_y without cycles, and every pair is joined in exactly one of them.
 
 **Paths.** If S₁ → S₂ → … → S_j is a path in one graph, then
 
-  s₁ + s_j + Σ_{1<i<j} sᵢ(2 − uᵢ) ≤ 3.
+  β₁ + β_j + Σ_{1<i<j} sᵢ/uᵢ ≤ 3.
 
-*Proof.* Let eᵢ be the end of the projection of Sᵢ. Then e₂ ≥ s₁ + s₂ and eᵢ₊₁ ≥ eᵢ − sᵢuᵢ + sᵢ + sᵢ₊₁. Add these. ∎
+*Proof.* Let eᵢ be the end of the projection of Sᵢ. Then e₂ ≥ β₁ + β₂ and eᵢ₊₁ ≥ eᵢ − sᵢuᵢ + βᵢ + βᵢ₊₁. Add these and use 2βᵢ − sᵢuᵢ = sᵢ/uᵢ. ∎
+
+So a square in the middle of a path counts at least as much as the upright square of side s/u inside it, and a square at an end counts with its full side or more. The inequality for pairs is sharp.
 
 **Labels.** Let h_x(i) be the number of squares in the longest path of G_x that ends with i, and h_y(i) the same for G_y.
 
@@ -949,17 +953,35 @@ Choose one such axis for every pair, and draw an arrow from the square with the 
 
 *Proof.* If i → j in G_x, then h_x(j) > h_x(i), and the same for y. Every pair is joined in one of the graphs, so the labels differ. Without paths of four there would be only nine labels. Squares with the same h_x are pairwise joined in G_y, and a graph without cycles in which every pair is joined has a path through all its squares. ∎
 
-If all squares are upright, the paths are chains as in Theorem 35. For tilted squares the middle squares of a path count only with 2 − uᵢ. So Theorem 35 does not carry over directly: this loss is of first order in the tilt.
+If all squares are upright, the paths are chains as in Theorem 35. For tilted squares the middle squares of a path count only with 1/uᵢ. So Theorem 35 does not carry over directly: this loss is of first order in the tilt.
+
+**Corollary 39a (all packings of ten squares).** Ten squares in the unit square, with any tilts, have total at most **3.1440**.
+
+*Proof.* Units of 1/3. By Theorem 39 there is a path of four squares S₁, …, S₄ (take the first four of a longer path), and s₁ + s₄ + s₂/u₂ + s₃/u₃ ≤ 3. Let θ = 0.117 and c = 0.991. Add θ times this inequality to the total:
+
+  T ≤ 3θ + Σλᵢsᵢ, with λ = 1 − θ for S₁ and S₄, λ = 1 − θ/u for S₂ and S₃, and λ = 1 for the six others.
+
+Put w = 1 + m/10 with m = (u² − 1)/2. Then λs ≤ ws²/(2c) + cλ²/(2w), and Σwᵢsᵢ² ≤ 9 by (13). So
+
+  T ≤ 3θ + 9/(2c) + (c/2)(6 + 2(1 − θ)² + 2G), G = max (1 − θ/u)²/(1 + (u² − 1)/20) over 1 ≤ u ≤ √2.
+
+Here G ≤ 0.8015. After multiplication by u² this says Q(u) ≥ 0 for
+
+  Q(u) = 0.8015·u²(1 + (u² − 1)/20) − (u − 0.117)² = (u − 1.388)²(0.040075u² + 0.111248u − 0.006956) + 0.000365u − 0.000287.
+
+(The coefficients are rounded.) The quadratic factor increases and is 0.144 at u = 1, and the linear rest is above 0.00007. So T < 9.4319, and the total is below 3.1440. ∎
+
+If the two middle squares are upright, the same proof with θ = 0.293 and c = 1.061 gives 3.1214. The other rows and columns of the table do not lower the bound: in tables such as 4 + 3 + 3 only the row of four matters (computed for all 3,864 tables, floating point).
 
 ## Theorem 40 (only the middle of a path costs)
 
-By hand, for every k, any number of tilted squares and any tilts. For k = 2 it is the lemma "total ≤ 2 + p(u − 1) for some middle square" of the proof for five squares.
+By hand, for every k, any number of tilted squares and any tilts. For k = 2 it says total ≤ 2 + p(1 − 1/u) for some middle square.
 
 **Theorem 40.** Let k² + 1 squares with sides pᵢ and uᵢ = |cos tᵢ| + |sin tᵢ| lie in the unit square. Then there are numbers 0 ≤ mᵢ ≤ 1 with Σmᵢ = (k − 1)² and
 
-  total ≤ k + Σ mᵢpᵢ(uᵢ − 1).
+  total ≤ k + Σ mᵢpᵢ(1 − 1/uᵢ).
 
-So the total is at most k plus the sum of the (k − 1)² largest values of p(u − 1). For ten squares these are four squares.
+So the total is at most k plus the sum of the (k − 1)² largest values of p(1 − 1/u). Replacing every square by the upright one inside it, with Theorem 1, gives the same with all k² + 1 squares in the sum. For ten squares these are four squares.
 
 *Proof.* Units of 1/k, sides sᵢ. Take the order graphs G_x and G_y of Theorem 39, whose construction works for every k. A path is a path in one of the two graphs.
 
@@ -967,17 +989,17 @@ So the total is at most k plus the sum of the (k − 1)² largest values of p(u 
 
 *Step 2: ends.* Let cᵢ ≥ 1 be the weight that covers i, and eᵢ the weight of the paths that have i as an end. We can choose the weights so that every path has at least two squares and all eᵢ ≤ 1. A path with one square can be extended, since every square is joined to others. So covers with paths of at least two squares exist, and Σeᵢ = 2k for them. Among these take the ones with the smallest Σw·(number of squares), and among them one with the smallest Σ(eᵢ − 1)⁺. Suppose eᵢ > 1. Then cᵢ > 1. If i is an end of a path with at least three squares, move a little weight to the path without i. This is shorter, a contradiction. So i is an end only of paths {i, j}. Take one. There is a square l different from i and j with e_l < 1: otherwise Σe > k² − 1 + 1 = k² ≥ 2k. Move a little weight from {i, j} to {j, l}, which is a path. The length stays the same and Σ(e − 1)⁺ gets smaller, a contradiction.
 
-*Step 3: the bound.* By the inequality for paths in Theorem 39 the sum of the sides of a path is at most k + Σs(u − 1) over its middle squares. Add these with the weights:
+*Step 3: the bound.* Add the inequalities for paths in Theorem 39 with the weights. Since β ≥ s,
 
-  Σcᵢsᵢ ≤ k² + Σ(cᵢ − eᵢ)sᵢ(uᵢ − 1).
+  Σeᵢsᵢ + Σ(cᵢ − eᵢ)sᵢ/uᵢ ≤ k².
 
-So Σsᵢ ≤ k² + Σ[(cᵢ − eᵢ)(uᵢ − 1) − (cᵢ − 1)]sᵢ, and the bracket is at most (1 − eᵢ)(uᵢ − 1), because the difference is (cᵢ − 1)(2 − uᵢ) ≥ 0. Put mᵢ = 1 − eᵢ. Then Σmᵢ = k² + 1 − 2k = (k − 1)². ∎
+So Σsᵢ ≤ k² + Σ[1 − eᵢ − (cᵢ − eᵢ)/uᵢ]sᵢ, and the bracket is at most (1 − eᵢ)(1 − 1/uᵢ), because cᵢ ≥ 1. Put mᵢ = 1 − eᵢ. Then Σmᵢ = k² + 1 − 2k = (k − 1)². ∎
 
-**Corollary 40a.** Ten squares, any number of them tilted, have total at most 3 + 2·max(uᵢ − 1).
+**Corollary 40a.** Ten squares, any number of them tilted, have total at most 3 + 2·max(1 − 1/uᵢ).
 
 *Proof.* Four squares have sides with sum at most 2, because their areas add up to at most 1. ∎
 
-For tilts up to 4° this is better than all bounds before it that hold for any number of tilted squares. At 1° it gives 3.0347.
+For tilts up to 4° this is better than all other bounds that hold for any number of tilted squares. At 1° it gives 3.0341.
 
 **Corollary 40b.** If no tilted square is a middle square of a path, in G_x or in G_y, then total ≤ k.
 
@@ -1173,7 +1195,7 @@ With all parts, the run for k = 3 treated 6,100 families and ended. 329 of them 
 
 By hand, for every k and any number of tilted squares. This is for upright packings X of type (B) that the test of Theorem 45 leaves open. Units of 1/k, X, Y and h as in Theorem 45.
 
-**The jump inequality.** Take a cover of the squares of X by full lines and by paths as in Theorem 45, with weights that add up to 1 for every square. So the weights add up to k. Let one aligned pair V, U be used, with total weight λ. Let w be its gap in Y, and let the path change from one line to the other inside the square b, which has the tilt t_b. If w ≤ 0, or if t_b has the favourable sign, then for small h
+**The jump inequality.** Take a cover of the squares of X by full lines and by paths as in Theorem 45, with weights that add up to 1 for every square. So the weights add up to k. Let such paths with total weight λ change once from squares with their right side on the line to squares with their left side on it. Let w be the largest gap in Y between a square V of the first kind and a square U of the second kind on the path, and let the change be inside the square b, which has the tilt t_b. If w ≤ 0, or if t_b has the favourable sign, then for small h
 
   Σs ≤ k² − ½ Σ sᵢtᵢ².
 
@@ -1181,7 +1203,7 @@ Otherwise
 
   Σs ≤ k² + λ·w·tan|t_b| − Σ sᵢ(1/cos tᵢ − 1).
 
-This follows from the length s/cos t ∓ w·tan|t| of the path in b. If V and U touch in a corner and no square is between them, the change happens along a side of V or of U, and |t_b| is the larger one of their unfavourable tilts.
+This follows from the length s/cos t ∓ w·tan|t| of the path in b. If the two squares next to the change touch in a corner and no square is between them, the change happens along a side of one of them, and |t_b| is the larger one of their unfavourable tilts. All pairs V, U on the path have to be tested.
 
 **The gap needs tilts.** Every pair of squares that touch in X along a segment gives two linear inequalities for the changes of centres, sides and tilts, up to an error C·h·max|t|, one for each end of the segment. The same holds for the walls, and for corner contacts with one of two axes. Let W(t) be the largest gap w that these inequalities and Σd ≥ 0 allow at first order. W is concave, piecewise linear and homogeneous.
 
@@ -1210,9 +1232,9 @@ So e ≥ 0 is enough. The first-order inequalities give e = s·t when w = W. So 
 | points X | number | (*) holds | tie, e = s·t | open |
 |---|---|---|---|---|
 | one general point in each of the 329 open families of Theorem 46 | 329 | 311 | 18 | 0 |
-| random packings of type (B), vertices and inner points | 1,847 | 1,761 | 86 | 0 |
+| random packings of type (B), vertices and inner points | 349 | 331 | 18 | 0 |
 
-For k = 2 all 345 random points satisfy (*). This is a test of single packings. It does not prove (*) for all packings in the families, because the coefficients of W depend on the packing.
+For k = 2 all 387 random points satisfy (*). This is a test of single packings. It does not prove (*) for all packings in the families, because the coefficients of W depend on the packing.
 
 *Control with real packings* (`control.py`). For fixed small tilts t = ε·t* the largest total near X was computed from exact conditions for disjoint squares. With ε and the size of the neighbourhood going to 0, the loss divided by s·ε³ went to 1 in the ties (0.925, 0.962, 0.975 and 0.931, 0.965, 0.977). In 9 of the 10 other cases the total was below the bound. One exceeded it by 0.07ε² for a neighbourhood of 0.05, and the excess went away for smaller ones (−0.5045, −0.5024, −0.5012 for the bound −0.5).
 
@@ -1234,9 +1256,9 @@ The function c²/s is convex for s ≥ 0, and the rest is linear. So **G is conv
 
 The certificate uses that certain pairs of squares overlap in one coordinate. The part of F where such an overlap fails is a polytope again and is treated as a new family.
 
-**Result** (`typeB/families.py`). For k = 3 the 594 families lead to 9,331 cases, counted in two halves of the list: 4,139 of them have a square of side 0 and are the grid, 3,857 are repeated, and the other 1,335 are closed. No case is open. The certificates use 1,339 cells. For k = 2 all 36 cases are closed.
+**Result** (`typeB/families.py`). For k = 3 the 594 families lead to 9,852 cases, counted in two halves of the list: 4,503 of them have a square of side 0 and are the grid, 4,013 are repeated, and the other 1,336 are closed. No case is open. The certificates use 1,340 cells. For k = 2 all 37 cases are closed.
 
-**The ties.** G = 0 is the best possible value on a small set. Its points were collected at the vertices, edges and triangles of all 1,335 closed cases (`ties_collect.py`). Up to symmetry they form two triangles. One vertex of both is the grid with a square of side 0. In units of 1/3 the other vertices are
+**The ties.** G = 0 is the best possible value on a small set. Its points were collected at the vertices, edges and triangles of all 1,336 closed cases (`ties_collect.py`). Up to symmetry they form two triangles. One vertex of both is the grid with a square of side 0. In units of 1/3 the other vertices are
 
 | | sides |
 |---|---|
@@ -1262,5 +1284,440 @@ The largest value over the tᵢ of the terms with tᵢ is at most Cτ²Σℓᵢ�
 
 (a) and (b) are linear conditions for the multipliers together with the multipliers of (b). They were solved for each of the 12 classes: the interiors, edges and vertices of the two triangles without the grid, for all choices of the axes at corner contacts (`ties.py`). At a corner contact where the squares are separated along one axis only, the inequality for the other axis is reversed and was used as well. All 12 classes are closed, with κ at least 0.875·s. In most cases κ = s, as in the calculation by hand in Theorem 47.
 
-**What this rests on.** The list of Theorem 46 and the checks here are computations in floating point, not exact arithmetic. No one else has checked them. Independent checks: 583 random packings of type (B) lie on the list, 2,192 random packings of type (B) pass the test of Theorem 47 one by one, and the predicted losses agree with the largest totals of real packings.
+**What this rests on.** The list of Theorem 46 and the checks here are computations in floating point, not exact arithmetic. No one else has checked them. Independent checks: 583 random packings of type (B) lie on the list, 2,192 random packings of type (B) pass a first version of the test of Theorem 47 one by one, and 736 more pass the full test, and the predicted losses agree with the largest totals of real packings.
 
+## Theorem 49 (small tilts, k = 3)
+
+**Theorem 49.** For every packing of type (0) for k = 3, that is the 3 × 3 grid with a tenth square of side 0, there is h > 0 such that no packing of ten squares with positive sides that is h-close to it, with all tilts at most h, has total above 3.
+
+**Corollary 49a (small tilts).** There is t₀ > 0 such that ten squares in the unit square with disjoint interiors have total side at most 3 if every square is tilted by at most t₀. The number of tilted squares does not matter.
+
+*Proof of the corollary.* Otherwise there are counterexamples with largest tilts going to 0. By Corollary 42a and Theorem 48 a subsequence converges to a packing of type (0), against Theorem 49. ∎
+
+The proof gives no value for t₀. For k = 4 the corollary is false, by the 17 squares of C. Silverstein.
+
+*Proof of Theorem 49.* Units of 1/3. Let P be the tiny square, with side e and tilt τ ≥ 0, let tᵢ be the tilts of the others and t their largest absolute value. C stands for absolute constants. Suppose that the total is above 9. By Theorem 44 we may take τ as small as we like. As in the proof of Theorem 43 we have t ≤ Ce, and P is close to a crossing (r, c) of the grid lines.
+
+*1. Everything happens at the scale e.* Centres and sides satisfy the inequalities of the upright order graph up to C(t + eτ) ≤ Ce, and Σs ≥ 9. By Hoffman's lemma there is an upright packing with total 9 at distance at most Ce. Its tenth square has side at most Ce. There are finitely many order graphs, the set of their packings with total 9 is a polytope for each, and a packing with a side 0 is the grid. So the other nine squares differ from the grid by at most Ce. Hence all changes of the nine squares are at most Ce, and the exact conditions of being disjoint differ from the first-order ones at the scale e by at most Cet.
+
+*2. The place of P.* P is separated from each of the squares at the crossing along one axis. Suppose that P is separated from its neighbours in a column along the column, for example from the squares below and above it in the left column. Follow this column with P by a path. Let W be the distance by which the crossing lines of P are beyond the crossing lines of a square of the column. As in Theorem 47
+
+  T − 9 ≤ τ·W₁⁺ + C·t·max W⁺ − ½eτ² − ¼ Σtᵢ²,
+
+where W₁ belongs to the neighbour of P on the side where the path needs the unfavourable direction of the tilt of P. For the other tilts we use:
+
+- (i) At τ = 0 the first-order inequalities and Σd + e ≥ 0 give W ≤ 0 for all three squares of the column, for *all real values* of the nine tilts (`small/flat/gap.py`, floating point). So W ≤ Ce(τ + t).
+- (ii) For all small τ and errors at most eδ in the inequalities, W₁ ≤ e(τ/2 − 0.3τ² + 24δ), again for all real values of the nine tilts, for at least one such column or row. In the remaining cases T ≤ 9 − eτ/3 + Ceδ. This is proved with exact fractions (`small/flat/exact.py`).
+
+In (ii) the multipliers are solved exactly at tan(τ/2) = 10⁻⁴⁰⁰. They are quotients of polynomials with small coefficients. By a bound for the roots a sign at this value holds for all smaller tilts. As Theorem 44 allows any τ₀, this is enough. At walls and corners much more is true.
+
+*3. The tilt τ is large compared with e.* Take δ = Ct. Then
+
+  T − 9 ≤ −0.3eτ³ + C·e·t·τ + C·e·t² − ¼t² + C·eτ·t ≤ −0.3eτ³ + C′e²τ².
+
+This is negative if e < ητ for a constant η > 0. The same formula shows t ≤ C″eτ if T > 9, whatever e/τ is.
+
+*4. The tilt τ is at most e/η.* Now t ≤ C″eτ, which is small compared with e. So at the scale e the packing converges to an upright packing X with total 9 near the grid. Such X, divided by e, form a compact set. If X is not a tie, the certificates of Theorem 48 have G(X) < 0. G is convex and at most 0 at the grid, so G/e stays below a negative constant near X at the scale e, and the proof of Theorem 47 applies with errors C(t + eτ)/e ≤ Cτ. If X is a tie, Lemma 48b applies at the scale e, provided that the tilts tᵢ do not appear at first order in (b). Otherwise there would be a term Cτ²tᵢ, which is not small compared with eτ³ when τ and e are of the same size. The heights of the corners at P contain the tilts of the neighbours, and this has to be taken into account. With this additional condition, (a) and (b) were checked for the six classes of ties whose closure contains the grid (`typeB/ties.py`, floating point). All six pass, with κ = 7/8 or 1. The remaining terms are −κ′eτ³ + C(e + τ)eτ³ < 0. ∎
+
+**Remark.** The loss in the worst case is about e·τ³, for one tilted square in the hole of the small packing described after Theorem 48. For k = 4 the same program finds the counterexamples (`small/flat/control.py`). At the inner crossing (1, 1) the largest first-order change of the total, in units of e, and W₁/(eτ) there are −0.00010 and 0.46 for k = 3, and +0.00029 and 0.62 for k = 4, at τ = 0.05. At τ = 0.15 they are −0.00212 and 0.41, and +0.00092 and 0.54. So the line 1/2 separates k = 3 from k = 4.
+
+**What this rests on.** Theorem 37 (one tilted square), Theorem 44 and part (ii) use exact fractions or interval bounds. Theorems 46 and 48, part (i) and the ties use floating point. Nothing here was checked in Lean or by other people.
+
+## Theorem 50 (two tilted squares, k = 3)
+
+The reduction is by hand. The cases are checked by a computer program in floating point (`pair/`).
+
+**Theorem 50.** Let ten squares with disjoint interiors lie in the unit square, exactly two of them tilted. Let both tilted squares have side at most 1/3 and a tilt of at least 0.2 (11.46°) against the walls. Then the total is at most 3.
+
+Units of 1/3. Let K₁, K₂ ≤ 1 be the sides of the tilted squares and t₁, t₂ their tilts in (−45°, 45°]. By exchanging and reflecting we may assume t₁ ≥ |t₂| ≥ 0.2. Suppose T > 9.
+
+**Eight upright squares have total at most 8.** By (19) with n = 8 we have M(a) + M′(b) ≤ 8 + 9 = 17 for almost all a, b. So M ≤ 8 almost everywhere or M′ ≤ 8 almost everywhere, and the total is the mean of both. Hence K₁ + K₂ > 1. So the two tilted squares cannot both be small. This is why the case is easier than it looks: in a numerical search the largest total for the tilts 0.4 and 0.3 was 8.966, and for 0.7 and 0.7 it was 8.944.
+
+**Exactly ten hits.** In Theorem 36 there are offsets with M(a) ≥ 10 and M′(b) ≥ 10. We can have M(a) = M′(b) = 10. The mean of M is T, and 9 < T ≤ √90 < 10. So M is at most 9 at some offsets and at least 10 at others. Move a around the circle. After a small change of the packing that keeps T > 9, no two ends of the intervals coincide, so M changes in steps of 1, and somewhere it goes from 9 to 10.
+
+**The list.** Let Q₁ and Q₂ be the upright copies. A tilted square with K ≤ 1 has m, m′ ≤ 1. By (19) with equality, G − Z = 10. The rest is as in Theorem 37: the program goes through all assignments of grid lines to the ten squares with these numbers and through all ways to separate the pairs. Two upright squares are separated along an axis. For an upright and a tilted square there are the four sides of the box of the tilted one and its own four sides, for the two tilted squares the sides of both. The other inequalities are the sums on the grid lines, with K/(u + 1) for the chord of a tilted square, the area bound of Theorem 26, K₁ + K₂ ≥ 1, and Theorem 37 for the packing in which one tilted square is replaced by the upright square of side K/u inside it.
+
+**Whole boxes of tilts.** For fixed tilts all conditions are linear. The multipliers that close a case for one pair of tilts are changed with the tilts so that the coefficients of the positions stay 0. They are tested at the centre, the corners and the middles of the sides of a box of tilts, with a safety distance of h²/2 for a box of half-width h. If this fails, the multipliers are computed at the four corners and interpolated, or, on small boxes, all inequalities are relaxed by their largest change. If this fails too, the box is halved or the case is split further. The test at finitely many points with a safety distance is not a proof with error bounds.
+
+**Result.** The tilts are covered by 12 boxes, in 40 parts each. All parts are closed: 468 directly, and 12 after they were cut into four smaller boxes each. There were 9.9 million assignments and 125 million steps in the separation of pairs, and a billion tests of multipliers. `pair/cover.py` checks that nothing was left out. ∎
+
+*Control.* If the two tilted squares are allowed to overlap, totals above 9 exist. For this changed problem the program found the same largest value as an independent search, 9.7036 for the tilts 0.4 and 0.3, and it closed all cases when the goal was slightly larger. The same worked on a box of tilts.
+
+**What is left for two tilted squares.**
+
+- A tilted square with side above 1/3. The same program works, but the lists are about ten times longer.
+- A tilt below 0.2. The largest total tends to 9 there, for both tilts → 0 with a distance of the order of the square of the tilt (8.9973 for 0.1 and 0.1). Corollary 49a settles very small tilts, but without a value for t₀.
+
+
+## Theorem 51 (all but four squares clearly tilted, k = 3)
+
+**Theorem 51.** Let ten squares with disjoint interiors lie in the unit square, and let t₁ ≤ t₂ ≤ … ≤ t₁₀ be their tilts against the walls, taken in [0°, 45°].
+
+- (a) If t₁ ≥ 11.5°, then the total is at most 3. (By hand.)
+- (b) The same holds if t₁ ≥ 10.1°, or t₂ ≥ 12.4°, or t₃ ≥ 15°, or t₄ ≥ 19°, or t₅ ≥ 32°. (Computer-assisted.)
+
+So a counterexample has at least five squares tilted by less than 32°, four by less than 19°, three by less than 15°, two by less than 12.4° and one by less than 10.1°. The one to four other squares in (b) may have any tilt, also 0.
+
+*Setting.* Units of 1/3, so the container is [0, 3]². Suppose the total is above 9. Shrink the squares until it is exactly 9; the tilts stay. Let J ≤ 4 squares have tilts below θ. Call them *free*. The other M = 10 − J squares have tilts of at least θ. Call them *tilted*. (If fewer than J squares are below the bound for J, use the statement for the smaller number; the bounds increase with J.) Put μ = sin θ cos θ. If W is the empty area, then Σdᵢ² = 9 − W, and with Σdᵢ = 9
+
+  (51.1) Σ(dᵢ − 0.9)² = 0.9 − W.
+
+By Cauchy's inequality for the other nine squares (10/9)(d − 0.9)² ≤ 0.9, so all sides are at most 1.8. Take the four strips of width w ≤ 0.227 along the walls. A square that meets two opposite strips has side at least (3 − 2w)/√2 > 1.8. So every square meets at most two strips, and two only at a corner. The strips cover the area 12w − 4w².
+
+*Area covered in one strip.* The chord of a square of side d and tilt t at height y above its lowest point is min(y/m, d/cos t, (T − y)/m) with m = sin t cos t and T = d(sin t + cos t). So a square whose lowest point has the distance y₀ < w from the wall covers in the strip the area v = the integral of this from 0 to w − y₀. In particular v ≤ ω := w²/(2μ) if t ≥ θ.
+
+**Corner lemma.** *Let two squares with disjoint interiors in the quadrant x, y ≥ 0 both meet the strip x ≤ w and the strip y ≤ w. If the larger one has side D, then the smaller one has side at most D/(2√2) + w.*
+
+*Proof.* Let w = 1, let s be the smaller side, and take a line that separates the squares.
+
+*Case 1: the line falls, x/a + y/b = 1.* Let N be the square on the side of the corner and F the other one. N lies in the triangle with legs a, b, and its side q is at most ab/(a + b): if N has tilt β, c = cos β, z = sin β, then its right corner has x ≥ q(c + z), y ≥ qz and its top corner x ≥ qc, y ≥ q(c + z). Both have x/a + y/b ≤ 1. Take λ times the first and 1 − λ times the second inequality. This gives q(1/a + 1/b) ≤ 1 if c + λz ≥ 1 and z + (1 − λ)c ≥ 1, and such a λ exists since (1 − c)/z + (1 − z)/c = (c + z − 1)/(cz) ≤ 1. (β = 0 is clear.) Let φ be the angle with b = a tan φ and h the length of the hypotenuse, so h = a/cos φ. F has a point P with x ≤ 1 at distance p from the line and a point Q with y ≤ 1 at distance q from it. Along the direction of the line they are at least h − 1/cos φ − 1/sin φ + p tan φ + q cot φ apart. On the other hand, let the lowest corner of F over the line have edges at the angles β and β + 90° to the line. Then points of F at the heights p and q are at most p′ tan β + q′ cot β apart, with p′ = min(p, D cos β) and q′ = min(q, D sin β). If β ≥ φ, then q′(cot β − cot φ) ≤ 0 and p′(tan β − tan φ) ≤ D sin β. If β ≤ φ, then p′(tan β − tan φ) ≤ 0 and q′(cot β − cot φ) ≤ D cos β. So h ≤ D′ + 1/cos φ + 1/sin φ, where D′ is the side of F, and N has side at most
+
+  h sin φ cos φ/(sin φ + cos φ) ≤ D′ sin φ cos φ/(sin φ + cos φ) + 1 ≤ D′/(2√2) + 1.
+
+If F is the larger square, this is the claim. If N is the larger one, then s = D′ ≤ D ≤ s/(2√2) + 1. So s ≤ s/(2√2) + 1 ≤ D/(2√2) + 1.
+
+*Case 2: the line rises, y = σ(x − x₀) with σ > 0.* Let A be the square above it and B the other one. Let A have side s_A, and lowest corner V, with edges at the angles β and β + 90°, 0 ≤ β < 90°. V has height at most 1, so its x-coordinate is at most R = x₀ + 1/σ. The left corner of A has x ≥ 0, so s_A sin β ≤ R. The right corner of A lies above the line, so s_A(sin β + cos β − sin β/σ) ≤ R. If tan β ≥ σ, use the first inequality, otherwise the second; there cos β + (1 − 1/σ) sin β is concave in β and at least σ/√(1 + σ²) at both ends β = 0 and tan β = σ. So s_A ≤ R√(1 + σ²)/σ. Exchanging the axes gives s_B ≤ σ√(1 + σ²)(1 − x₀). Divide by √(1 + σ²)/σ and by σ√(1 + σ²) and add; x₀ cancels:
+
+  s(σ² + 1)/(σ√(1 + σ²)) ≤ 1 + 1/σ, so s ≤ (1 + σ)/√(1 + σ²) ≤ √2.
+
+If D ≥ 4 − 2√2 = 1.17…, then √2 ≤ D/(2√2) + 1. Otherwise s ≤ D ≤ D/(2√2) + 1.
+
+*Case 3: the line is vertical or horizontal.* The square on the wall side has side at most 1. If it is the smaller one, this is enough. If it is the larger one, s ≤ D ≤ 1. ∎
+
+### Proof of (a)
+
+Call the largest square at a corner its first square and all others there further squares. Each square is a further one at no more than one corner. If there are e further squares, the ten squares have at most 14 + e contacts with strips. So W ≥ 12w − 4w² − (14 + e)ω. Take w = 0.15 and θ = 11.5°, so ω < 0.0577. Consider a corner with first square of side D = 0.9 + x and s ≥ 1 further ones. They gain sω and cost at least x² plus the terms of the further ones in (51.1). If x ≤ 0.54, each further one costs at least (0.9 − D/(2√2) − 0.15)² ≥ (0.4318 − 0.3536·0.54)² > 0.058 > ω. If x > 0.54, then x² > 0.29 pays for the first further square, and all later ones have side at most 1.8/8 + 1.36w < 0.43 and cost more than 0.22 each. So further squares do not help, and W ≥ 1.8 − 0.09 − 14ω > 0.9 contradicts (51.1). ∎
+
+### Proof of (b): four ingredients by hand
+
+**1. At most about three contacts per wall.** Fix a height h with w < h. The squares that meet the strip at one wall and reach the height h have disjoint chords on the line at distance h from the wall. So these chords have total length at most 3. Let λ ≥ 0 be a price per length, and let g be the number with Σ(dᵢ − 0.9) = −Mg over the tilted squares, so g is given by the free sides. Then Σ(dᵢ − 0.9)² = Mg² + Σ(dᵢ − 0.9 + g)² over the tilted squares. A tilted square has at most two contacts, so each contact may be charged half of its term. With
+
+  Φ(λ) = max of v − (d − 0.9 + g)²/2 − λ·chord, over d, t ≥ θ, y₀ ∈ [0, w],
+
+n tilted squares and some free ones at one wall cover, after deduction of these costs, at most the smaller one of nω + Σv and nΦ(λ) + 3λ + Σ(v − λ·chord), where the sums run over the free squares at this wall. For J = 0 this says that three contacts per wall are the best case, so 12 contacts instead of 14.
+
+**2. The corner square counts once.** Let a square of side d ≥ √2·w at a corner have the distances x₀, y₀ from its walls. It covers at least (w − x₀)(w − y₀) − (w − y₀)d sin t − (w − x₀)² tan t/2 of the common w × w square, or the same with x₀ and y₀ exchanged, depending on the sense of the tilt. This amount can be subtracted once from the two covered areas.
+
+**3. Tilted squares fill at most about half of a strip along a line.** *Let squares with disjoint interiors lie on one side of a line, all with sides of at least d₀ and with angles in [ρ, 90° − ρ] against it, ρ ≤ 45°. Let q ≤ d₀ sin ρ. In a strip of width q along the line, over a segment of length L, they cover at most Lq/2 + (q²/4)cot ρ.*
+
+*Proof.* The part of such a square within the distance q is a triangle, whose third side is the chord at the distance q. The other two sides rise with angles in [ρ, 90° − ρ]. The chords are disjoint. A triangle over the base x has area at most xq/2. If an end of the segment cuts a triangle, let y be its height at the cut and b the length of the base outside, on the thinner side. Then b ≤ y cot ρ, and the part inside has area at most (x − b)q/2 + b(q − y)/2 ≤ (x − b)q/2 + y(q − y)cot ρ/2 ≤ (x − b)q/2 + (q²/8)cot ρ. If the thicker side is outside, the part inside has at most the area (x − b)q/2. There are two ends. ∎
+
+*Squares that cross the line.* Let the line contain a side of a square F, and let the segment lie on this side. A square Q disjoint from F may cross the line beyond an end of the side and reach into the strip over the segment. The boundary of Q has angles in [ρ, 90° − ρ] against the line. So at the distance x from the line, Q lies at most x·cot ρ inside, measured from this end of the side. All such squares together therefore cover at most a triangle, of area (q²/2)cot ρ, and only (z²/2)tan ρ with z = (q cot ρ − a)⁺ if the segment begins at the distance a from the end of the side.
+
+Apply this to the two inner sides of a free square F of side D and tilt t at a corner. The angles of the tilted squares against F lie in [θ − t, 90° − (θ − t)], since all tilts are at most 45°. The part of the strip outside the wall strips has length at least L = D − (w + q sin t)/cos t. So along each inner side at least the area
+
+  β = Lq/2 − (q²/4)cot ρ − (q²/2)cot ρ − (z²/2)tan ρ, ρ = θ − t,
+
+is empty, or covered by free squares or by tilted squares with side below d₀ = 0.35. The third term belongs to the inner end of the side, and the fourth one to the end near the wall, where z = (q cot ρ − a)⁺ and a is the distance of the window from this end. The small squares do not matter: if g ≤ 0.2, a square with d < 0.35 covers at most d² ≤ (0.9 − g − d)², which is not more than its term in (51.1). If g > 0.2, ingredient 3 is not used.
+
+**4. A free square closes at most one of the two inner strips.** *Let F = [0, D]², and shorten both strips by q at the inner corner: S = [D, D + q] × [0, D − q] and S′ = [0, D − q] × [D, D + q]. A convex set that meets the interiors of S and of S′ also meets the interior of F.*
+
+*Proof.* Take (D + α, D − q − β) and (D − q − β′, D + α′) with 0 < α, α′ < q and β, β′ > 0. The segment between them crosses the line x = D at the height D + (α α′ − (q + β)(q + β′))/(α + q + β′) < D. This height is positive, so the segment enters F. ∎
+
+So if there are r free squares besides the first ones at the corners, every first square keeps at least 2 − r of its inner strips, with L replaced by L − q if r > 0. (Then the third term of β becomes ((q cot ρ − q)⁺)²(tan ρ)/2.)
+
+*Disjoint strips.* The strips of different corner squares must not overlap. Give every first free square a room Eᵢ ≥ Dᵢ such that Eᵢ + Eⱼ ≤ 3 − 2q for all pairs. If its extents x₀ + D(cos t + sin t) and y₀ + D(cos t + sin t) are at most Eᵢ, then its box, also with its strips, does not meet those of the others. If an extent is larger, the program gives up all strips of this square and charges it for both strips of the neighbour in this direction, and also for those of the opposite square if both extents are large enough to reach them. The distances x₀, y₀ and the tilt then also cost covered area.
+
+*The program.* For J = 0, …, 4 the program `walls/strips.cpp` goes through all ways to place the free squares: at no wall, at one wall, or at a corner. Two free squares at the same corner must satisfy the corner lemma. For every box of sides D₁ ≥ … ≥ D_J it computes the smallest value of W from ingredients 1 to 4, with the best of several values for w, h and q, and compares it with 0.9 − Σ(Dⱼ − 0.9)² − Mg². It halves boxes until W is larger by more than 10⁻⁶. The maxima over d, t, x₀, y₀ are taken over cells, with bounds that hold for the whole cell. The arithmetic is floating point. All boxes close (`walls/log.txt`). ∎
+
+**Limits.** For J = 5 the same estimate misses about 0.22 units of area even at 44°. There the free squares can stand side by side, and only the outer sides of the group count.
+
+## Theorem 52 (all squares parallel, any tilt)
+
+**Theorem 52.**
+
+- (a) Let k ≥ 2 and let k² + 1 squares with disjoint interiors lie in the unit square, all with the same tilt t against the walls, 0 ≤ t ≤ 2·arctan(1/(4k)). Then total ≤ k.
+- (b) Let k = 3. Ten squares with a common tilt t have total at most 3, **for every t**.
+
+*Setting.* Units of 1/k. For t = 0 this is Theorem 1. Let 0 < t < 45° after a reflection, and c = cos t, s = sin t, τ = tan t, h = tan(t/2). Take the axes parallel to the squares. Then the squares are upright, and the container is a square of side k turned by t. Suppose the total T is above k².
+
+*Lines.* For an offset (a, b) take the lines x ∈ a + ℤ and y ∈ b + ℤ. Let Vᵢ and Hᵢ be the numbers of these lines that cross the square i. The mean of ΣVᵢ over a is T > k², so there is an a with ΣVᵢ ≥ k² + 1, and in the same way a b with ΣHᵢ ≥ k² + 1. Both hold on sets of positive measure, so we may assume that no line contains a side or a corner. The square i contains VᵢHᵢ lattice points. Vᵢ and Hᵢ are both in {0, 1} if dᵢ < 1, and both at least 1 otherwise, so Vᵢ + Hᵢ ≤ 1 + VᵢHᵢ. Adding up, 2(k² + 1) ≤ k² + 1 + ΣVᵢHᵢ. **So the squares contain at least k² + 1 of the lattice points.**
+
+*Lengths.* Vᵢ = 0 is possible only if dᵢ < 1, and Vᵢ ≥ 2 only if dᵢ ≥ 1. Since Σ(Vᵢ − 1) ≥ 0,
+
+  (52.1) Σ(Vᵢ − 1)dᵢ ≥ Σ_{Vᵢ = 0}(1 − dᵢ) ≥ 0, and the same for H.
+
+ΣVᵢdᵢ is the length that the squares cover on the vertical lines. So **2T is at most the sum of the chords of the container on all lines.**
+
+*Chords.* A chord has length at most k/c = k(1 + τh), since 1/c − 1 = τh. The container has width k(c + s). If this is below k + 1, there are at most k + 1 lines in each direction. If there are k + 1, then the two outer ones have distance k and cut off two corners of the container. The distances of these lines from the two corners add up to k(c + s) − k, and the chord at distance z from a corner has length z/(sc). So the two outer chords have together the length k(c + s − 1)/(sc) = 2k/(1 + c + s) = k(1 + h²)/(1 + h). Since τ = 2h/(1 − h²), we have 1 + τh = (1 + h²)/(1 − h²) and τ − h = h(1 + h²)/(1 − h²), so this length is exactly k(1 + τh) − k(τ − h).
+
+k lines in both directions give only k² lattice points. So there are k + 1 lines in at least one direction, and
+
+  (52.2) 2T ≤ 2k² + 2k²τh − k(τ − h).
+
+*(a)* The right side is at most 2k² if 2kτh ≤ τ − h, that is 4kh² ≤ h(1 + h²). This holds for h ≤ 1/(4k), and then k(c + s) ≤ k(1 + 2h) < k + 1. So T ≤ k², a contradiction.
+
+*(b), t ≤ 11.5°.* Now k = 3 and h ≤ 0.1008, and the width 3(c + s) is below 3.54. If both directions have four lines, two pairs of outer chords occur, and
+
+  2T ≤ 18 + 18τh − 6(τ − h) ≤ 18, since 3τh ≤ τ − h for 6h ≤ 1 + h².
+
+Otherwise let there be three vertical and four horizontal lines, the other case being the same with the axes exchanged. *At most ten lattice points lie in the container.* A vertical line x = x₀ that meets the lower and the upper wall has points y from x₀τ to x₀τ + 3/c on it. (On the other lines the chord is even shorter than that.) If it contains four lattice points y₀, …, y₀ + 3, then x₀τ ≤ y₀ ≤ x₀τ + 3τh. For two of the three lines these ranges are disjoint modulo the lattice: x₀ differs by 1 or 2, so the ranges are shifted by τ or 2τ and have length 3τh < τ, and all of this is below 1. So only one vertical line has four lattice points, and there are at most 4 + 3 + 3 = 10.
+
+So the squares contain all ten lattice points of the container, and one vertical line has four of them. Let P be the lowest and Q the highest one, at the vertical distances A and A′ from the lower and the upper wall. Then A + A′ ≤ 3τh.
+
+*A saving at P.* The horizontal line through P is the lowest of the four, so it cuts off the lowest corner and ends on the right on the lower wall, at the distance A/τ from P. In the sum of the chords, the segment below P and the segment to the right of P were counted with A + A/τ. Let S be the square that contains P, and let it reach m below and r to the right of P. Its lower right corner lies in the container, so m + rτ ≤ A and m + r ≤ A/τ, since τ < 1. So if no other square meets the two segments, the covered length is smaller by A than counted. The same holds at Q with A′. If A + A′ < 3τh, the chord of this line is shorter by the difference. So
+
+  (52.3) 2T ≤ 18 + 18τh − 3(τ − h) − 3τh.
+
+If another square meets one of these segments, it has a side d ≤ A/τ ≤ 3h < 0.31 inside the segment, because the segment ends at the wall and at S. It meets no line of the other direction, since these have distance 1. So by (52.1) the left side of the estimate gains 1 − d > 0.69, which is more than the whole saving 3τh < 0.07. So (52.3) holds in all cases.
+
+The right side of (52.3) is at most 18 if 5τh ≤ τ − h, that is 10h ≤ 1 + h². This holds for h ≤ 0.101, that is up to 11.5°.
+
+*(b), t ≥ 11.5°.* This is Theorem 51 (a). ∎
+
+**Remarks.** Part (a) also holds for k ≥ 4, where the statement for arbitrary tilts is false. The proof is by contradiction and starts from a total above k. So it does not show that the largest total is below k by some amount: the values of (52.2), (52.3) and of the linear programs in `parallel/` are bounds only for packings with ten hits in both directions.
+
+**Corollary 52a (a common direction as reference).** Let ten squares have tilts t₁, …, t₁₀, let t be any angle and δᵢ ∈ [0°, 45°] the angle between the square i and the direction t. Then
+
+  total ≤ 3 + Σ dᵢ(1 − 1/(cos δᵢ + sin δᵢ)).
+
+In particular total ≤ 3(cos η + sin η) if all δᵢ ≤ η.
+
+*Proof.* The square i contains a square of direction t and side dᵢ/(cos δᵢ + sin δᵢ). By Theorem 52 these have total at most 3. ∎
+
+For t = 0 this was known from Theorem 1. Now the reference may be the direction of most of the squares.
+
+**Corollary 52b (nearly parallel squares).** Let 0 < t ≤ 0.1 (5.7°), and let all tilts, in the same direction, differ from t by at most t²/9, in radians. Then the total is at most 3.
+
+*Proof.* Units of 1/3. Let T′ be the total of the ten squares of tilt t inside the given ones, as above. We show T′ ≤ 9 − t². Suppose not, and take lines at the distance g = 1 − t²/9 instead of 1. Then the mean number of hits is above 9, so there are ten hits in both directions. As in Theorem 52, the squares contain ten points of the lattice, there are at most four lines in each direction, since 3(c + s) < 4g, and there are four in at least one. The two outer ones of four lines have the distance 3g, so their chords have together the length 3(1 + τh) − 3(τ − h) + 3(1 − g)/(sc). A square with V = 0 has d < g and one with V ≥ 2 has d ≥ g, so again Σ(V − 1)d ≥ 0, and with ε = 1 − g = t²/9
+
+  2T′ ≤ 18 + 18τh − 3(τ − h) + 3ε/(sc)
+
+if only one direction has four lines, and 2T′ ≤ 18 + 18τh − 6(τ − h) + 6ε/(sc) if both have. For t ≤ 0.1 we have τ − h ≥ t/2, τh ≤ 0.503t² and sc ≥ 0.99t. So the first bound is at most 18 − 1.5t + 9.06t² + 0.337t < 18 − 1.16t + 9.06t² ≤ 18 − 0.25t, and the second one is at most 18 − 3t + 9.06t² + 0.674t < 18 − 1.4t. Both are below 18 − 2t² = 18g, which contradicts T′ > 9g. So T′ ≤ 9 − t², and total ≤ (1 + t²/9)(9 − t²) < 9. ∎
+
+## Theorem 53 (small tilted squares, any number)
+
+By hand, for any number of tilted squares and any tilts.
+
+**Lemma 53a (few upright squares).** Let m upright squares with disjoint interiors lie in the unit square. Then for every r = 1, 2, 3, … their total is at most ⌊(m + r²)/2⌋/r.
+
+*Proof.* Take the lines x ∈ a + ℤ/r and y ∈ b + ℤ/r. Let Vᵢ and Hᵢ be the numbers of these lines that cross the square i. The mean of ΣVᵢ over a is r·T, where T is the total. So for some a it is at least ⌈rT⌉, and the same holds for ΣHᵢ and some b. Each of Vᵢ, Hᵢ is one of the two integers next to r·dᵢ. So both are at most 1 or both are at least 1, and Vᵢ + Hᵢ ≤ 1 + VᵢHᵢ. The square i contains VᵢHᵢ of the lattice points, and the unit square contains r² of them. So 2⌈rT⌉ ≤ m + r². ∎
+
+The best values of r give:
+
+| m | 9 | 8 | 7 | 6 | 5 | 4 | 3 | 2 | 1 |
+|---|---|---|---|---|---|---|---|---|---|
+| total at most | 3 | 8/3 | 5/2 | 7/3 | 2 | 2 | 3/2 | 1 | 1 |
+
+**Theorem 53.** Let ten squares with disjoint interiors lie in the unit square, with sides pᵢ and uᵢ = |cos tᵢ| + |sin tᵢ|. Let S be any N of them, 2 ≤ N ≤ 5. Then there are numbers 0 ≤ mᵢ ≤ 1 for i ∉ S with
+
+  total ≤ 3 − b_N + Σ_{i ∈ S} pᵢ + Σ_{i ∉ S} mᵢpᵢ(1 − 1/uᵢ), Σmᵢ = μ_N,
+
+| N | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|
+| b_N | 1/3 | 1/2 | 2/3 | 1 |
+| μ_N | 8/3 | 2 | 4/3 | 1 |
+
+*Proof.* Let M = 10 − N and F = 3 − b_N, the bound of Lemma 53a for M upright squares. Repeat the proof of Theorem 40 for the M squares outside S, in original units. Step 1 gives weights on paths of total F that cover every square with weight at least 1, because Lemma 53a bounds Σzᵢ by F. In Step 2 we have Σeᵢ = 2F, and the argument for eᵢ ≤ 1 needs only 2F ≤ M − 1, which holds for M = 5, 6, 7, 8. Step 3 gives Σ_{i ∉ S} pᵢ ≤ F + Σ(1 − eᵢ)pᵢ(1 − 1/uᵢ), and Σ(1 − eᵢ) = M − 2F = μ_N. ∎ (Random test: `code/few.py`.)
+
+**Corollary 53b.** Let exactly N ≥ 2 of the ten squares be tilted. If the sides of the tilted squares add up to at most B_N, then total ≤ 3.
+
+| N | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
+|---|---|---|---|---|---|---|---|---|
+| B_N | 1/3 | 1/2 | 0.710 | 1 | 1.310 | 1.641 | 2 | 2.4 |
+
+*Proof.* For N = 2 and 3 take for S the tilted squares in Theorem 53. For N ≥ 4 the areas alone are enough: if the N sides have the sum s, the total is at most s + √((10 − N)(1 − s²/N)), and this is at most 3 for s ≤ N(0.3 − √(0.1/N − 0.01)). ∎
+
+So only N = 2 and 3 use more than the areas. The areas alone would give 0.2 and 0.441 there.
+
+**Corollary 53c.** If every tilted square has side at most 1/6, then total ≤ 3, for any number of tilted squares and any tilts.
+
+*Proof.* For one tilted square this is Theorem 21. For 2 ≤ N ≤ 9 we have B_N ≥ N/6. If all ten are tilted, the total is at most 10/6. ∎
+
+So a counterexample has a tilted square with side above 1/6. Theorem 53 also allows that the other squares are tilted a little. For example the total is at most 3 if two squares, of any tilt, have sides that add up to at most 1/6, and the other eight satisfy pᵢ(1 − 1/uᵢ) ≤ 1/16.
+
+*Other k.* With r = k the same proof gives total ≤ k for k² + 1 squares, N of them tilted, if the sides of the tilted ones add up to at most ⌊N/2⌋/k. For N = 1 this says nothing. Indeed, for k = 4 one tilted square of side 0.05 can give a total above 4 (`small/seventeen.py`).
+
+## Theorem 54 (a line that separates a few squares)
+
+By hand, for any number of tilted squares and any tilts. It uses only widths and areas, and it holds for every k ≥ 3, also where the conjecture is false.
+
+A line *separates* a set of squares from the others if it meets no interior and has the set on one side and the others on the other side.
+
+**Theorem 54.** Let k ≥ 3, and let k² + 1 squares with disjoint interiors lie in the unit square. Then total ≤ k in each of these cases:
+
+- (a) a line parallel to a wall separates one square, or two squares, from the others;
+- (b) a line in any direction separates one square from the others, and the side of this square is at least 2k/(2k² + 1).
+
+For k = 3 the bound in (b) is 6/19 = 0.3158, a little less than 1/3.
+
+*Proof.* (a) Let the line cut off a strip of width x. One square in the strip has side at most x, and the other k² squares have total at most k√(1 − x) ≤ k(1 − x/2). So total ≤ k − x(k/2 − 1) ≤ k.
+
+Two squares in the strip have total at most min(2x, 1), since any two disjoint squares in the unit square have total at most 1. The other k² − 1 squares have total at most √((k² − 1)(1 − x)). For x ≥ 1/2 the sum is at most 1 + √((k² − 1)/2) ≤ k, because k² − 1 ≤ 2(k − 1)² for k ≥ 3. For x ≤ 1/2 put y = √(1 − x). Then the sum is at most 2 − 2y² + y√(k² − 1) ≤ 2 + (k² − 1)/8, which is 3 for k = 3 and 31/8 for k = 4. For k ≥ 5 the function 2 − 2y² + y√(k² − 1) increases for y ≤ 1, so it is at most √(k² − 1) < k.
+
+(b) Let p be the side of the separated square, and A the area on its side of the line. Then total ≤ p + k√(1 − A), and this is at most k if A ≥ 2p/k − p²/k². We may assume p < 2k/(k² + 1), since otherwise the areas alone give total ≤ k. This is at most 3/5.
+
+*The part is a triangle at a corner, with legs a and b.* A square in it has side p ≤ ab/(a + b) ≤ √(ab)/2 (proof in the corner lemma of Theorem 51). So A = ab/2 ≥ 2p². And 2p² ≥ 2p/k − p²/k² is the same as p ≥ 2k/(2k² + 1).
+
+*The line meets two opposite walls.* Then the part is a trapezoid of height 1, or a triangle. Let a be its longer base and let the line meet the prolonged other wall at height b ≥ 1. The part lies in the triangle with legs a, b, so p ≤ ab/(a + b), that is a ≥ pb/(b − p). Its area is a(1 − 1/(2b)) ≥ p(2b − 1)/(2(b − p)). This is monotone in b, so it is at least the smaller one of its values p/(2(1 − p)) for b = 1 and p for b → ∞. If the line is parallel to the walls, the area is at least p. For p ≥ 2k/(2k² + 1) we have p/(2(1 − p)) ≥ 2p/k: for k ≥ 4 because 1/2 ≥ 2/k, and for k = 3 because p ≥ 1/4. And p ≥ 2p/k.
+
+*The part is the unit square without a triangle at a corner.* Then A ≥ 1/2. Since p < 2k/(k² + 1), we have 2p/k − p²/k² < 2p/k < 4/(k² + 1) ≤ 2/5. ∎
+
+**Corollary 54a (k = 3).** In a counterexample with ten squares:
+
+- a line parallel to a wall that meets no interior has at least three squares on each side;
+- no square of side 6/19 or more can be cut off from the nine others by a straight line.
+
+Theorem 55 and its corollaries say more about such lines.
+
+## Theorem 55 (squares in a strip)
+
+By hand, any number of squares and any tilts. This is Theorem 1 of the repository [stanley-rectangle](https://github.com/RO-BURa/stanley-rectangle), where it is also proved in Lean. The proof below was found independently.
+
+**Theorem 55.** Let n ≥ 2 squares with disjoint interiors and any tilts lie in a rectangle of width x and height H. Then their total is at most max((n − 1)x, H).
+
+For n = 2 and x = H = 1 this is the known fact that two squares in the unit square have total at most 1. For n = L + 1 squares in a 1 × L rectangle it gives total ≤ L.
+
+*Setting.* Let x = 1. Let sᵢ be the sides and T their sum. Suppose T > n − 1. We show T ≤ H. For a square of side s write its direction as an angle t ∈ [0°, 90°), c = cos t, σ = sin t, u = c + σ, v = u − 1 ≥ 0. Its box has width su ≤ 1. Put dᵢ = 1 − sᵢ. So
+
+  dᵢ ≥ gᵢ := 1 − 1/uᵢ ≥ 0, and Σdᵢ = n − T < 1.
+
+In particular any two sides add up to more than 1.
+
+*Step 1: two neighbours.* Order the squares by the height of their centres. Let A and B be consecutive, B above A, with centres differing by (Δ, y), y ≥ 0. Since both boxes lie in the strip, |Δ| ≤ 1 − (s_Au_A + s_Bu_B)/2. Take a separating line. After a reflection its normal is (cos ψ, sin ψ) with 0 ≤ ψ ≤ 90°. A reflection exchanges c and σ of a square, but not u. The half width of a square in this direction is s·w/2 with w = |cos(ψ − t)| + |sin(ψ − t)| ≥ 1.
+
+If A were on the upper side of the line, then cos ψ·|Δ| ≥ Σsw/2 ≥ Σs/2, so cos ψ ≥ Σs(1 + u cos ψ)/2 ≥ cos ψ·(s_A + s_B) > cos ψ, a contradiction. So B is on the upper side. In the same way ψ = 0 is impossible. With q = cot ψ ≥ 0 we get
+
+  y ≥ Σsw/(2 sin ψ) − q(1 − Σsu/2).
+
+Here w/sin ψ = qc + σ + |qσ − c|. So the overlap o = Σsu/2 − y of the two boxes in height satisfies
+
+  o ≤ φ(q) := q − Σs·m(q), m(q) = max(qc, qu − c).
+
+Put δ(q) = q − m(q) = min(q(1 − c), c − qv). Then φ = −q(s_A + s_B − 1) + s_Aδ_A + s_Bδ_B.
+
+*Step 2: the inequality for pairs.* For two neighbours 1 and 2 and every q ≥ 0,
+
+  (55.1) φ(q) ≤ d₁v₂ + d₂v₁ + (1 − d₁ − d₂)·min(v₁, v₂).
+
+For fixed q and fixed directions both sides are affine functions of (d₁, d₂). The point (d₁, d₂) lies in the triangle d₁ ≥ g₁, d₂ ≥ g₂, d₁ + d₂ ≤ 1. So it is enough to look at its corners.
+
+First, δ(q) ≤ v for all q: the largest value of δ is c(1 − c)/σ, and c(1 − c) ≤ σ(c + σ − 1) is the same as (1 − c)(1 − σ) ≥ 0. (For σ = 0 we have δ = 0.)
+
+At the corner (1 − g₂, g₂) the sides are g₂ and 1 − g₂, so φ = g₂δ₁ + (1 − g₂)δ₂ ≤ g₂v₁ + (1 − g₂)v₂, which is the right side. The corner (g₁, 1 − g₁) is the same.
+
+At the corner (g₁, g₂) the sides are 1/u₁ and 1/u₂. Let u₁ ≤ u₂. The right side is g₁v₂ + g₂v₁ + (1/u₁ + 1/u₂ − 1)v₁ = g₁u₂ ≥ g₁u₁ = v₁. With κ = c/u the left side is φ = q − Σmax(qκ, q − κ). If κ₁ + κ₂ ≥ 1, then φ ≤ 0. Otherwise let a be the square with the smaller κ and b the other one, and p = c_a/σ_a, r = c_b/σ_b. So p ≤ r and pr < 1, since κ = p/(1 + p) and κ_a + κ_b < 1. Hence p < 1. The tilt against the walls has the tangent p for a, and r or 1/r, which are both at least p, for b. So a has the smaller tilt and u_a ≤ u_b, and we may take a = 1. As a function of q, φ increases up to q = p and decreases afterwards. So
+
+  φ ≤ p(1 − κ_a − κ_b) = p(1 − pr)/((1 + p)(1 + r)) ≤ p(1 − p)/(1 + p).
+
+Let C ≥ S be the cosine and sine of the tilt of a, so p = S/C. Then p(1 − p)/(1 + p) ≤ C + S − 1 = v₁. Indeed C + S − 1 = S(1 + C − S)/(1 + C), and
+
+  C(C + S)(1 + C − S) − (C − S)(1 + C) = S(2C − 2CS + 1) ≥ 0. ∎ (55.1)
+
+*Step 3: the sum.* Number the squares from below. The boxes give H ≥ Σsⱼuⱼ − Σoᵢ, where oᵢ belongs to the squares i and i + 1. So T ≤ H follows from Σoᵢ ≤ Σsⱼvⱼ = Σvⱼ(1 − dⱼ). By (55.1)
+
+  Σoᵢ ≤ Σⱼ vⱼ(dⱼ₋₁ + dⱼ₊₁) + Σᵢ Rᵢ(1 − dᵢ − dᵢ₊₁), Rᵢ = min(vᵢ, vᵢ₊₁),
+
+with d₀ = d_{n+1} = 0. It remains to see
+
+  Σᵢ Rᵢ(1 − dᵢ − dᵢ₊₁) ≤ Σⱼ vⱼ(1 − dⱼ₋₁ − dⱼ − dⱼ₊₁).
+
+Let e = 1 − Σd > 0 and write 1 = e + Σd in all brackets. Then e has the coefficient ΣRᵢ on the left, a sum over n − 1 pairs, and Σvⱼ on the right. And d_k has on the left the sum of Rᵢ over the pairs that do not contain k, and on the right the sum of vⱼ over the squares j that are neither k nor next to k. Assign to every pair below k its lower square and to every pair above k its upper square. These are different squares, none of them k or next to k, and Rᵢ is at most their vⱼ. So the inequality holds for every coefficient. ∎
+
+(Random tests: `code/strip.py`.)
+
+**Corollary 55a (three columns).** If two parallel lines, parallel to a wall and meeting no interior, divide the ten squares into three nonempty parts, then total ≤ 3, for any tilts.
+
+*Proof.* Let the parts have widths xᵢ with Σxᵢ = 1 and nᵢ squares. If some nᵢ is 1 or 2, the proof of Theorem 54 (a) applies, since it uses only the width of this part and the area 1 − xᵢ of the rest. Otherwise the numbers are 4, 3, 3 in some order. By Theorem 55 with H = 1, and since no side is larger than the width, the part with four squares has total at most min(4x₁, max(3x₁, 1)), and the parts with three squares at most min(3xᵢ, max(2xᵢ, 1)).
+
+- If x₁ ≥ 1/3, the total is at most 3x₁ + 3x₂ + 3x₃ = 3.
+- If x₁ < 1/3 and x₂, x₃ ≤ 1/2, it is at most 1 + 1 + 1.
+- If x₁ < 1/3 and x₂ > 1/2, then x₃ < 1/2 − x₁, and it is at most 4x₁ + 2x₂ + 3x₃ = 2 + 2x₁ + x₃ < 5/2 + x₁ < 3. ∎
+
+One dividing line is treated in Corollaries 57b and 57c.
+
+## Theorem 56 (seven squares in a 2 × 3 rectangle)
+
+**Why this rectangle.** If f(10) = 3, then seven squares with any tilts in a 2 × 3 rectangle have total at most 6: put three unit squares next to them and use units of 1/3. So this is a smaller problem that has to be true. For 2L + 1 squares in a 2 × L rectangle the statement "total ≤ 2L" is true for L = 1 (Theorem 55) and L = 2 (f(5) = 2), and false for L = 4: two rows of the known packings of 17 squares have a total above 8. For L = 3 it is open. A search with free tilts found nothing above 6, while it finds 8.0005 for L = 4 within a minute (`rect/`).
+
+**Theorem 56.** Seven squares with disjoint interiors and any tilts in the rectangle [0, 2] × [0, 3] have total at most 6 in each of these cases:
+
+- (a) at most one of them is tilted, or all of them by at least 19°, or six of them by at least 32° (this uses the computer-assisted Theorems 37 and 51);
+- (b) a vertical line, that is one parallel to the long sides, meets no interior and has squares on both sides;
+- (c) a horizontal line meets no interior and has squares on both sides;
+- (d) all of them have the same tilt t ≤ 9.5°.
+
+Without any condition the total is at most 6.419. (The area alone gives √42 = 6.481.)
+
+*Proof.* (a) Add three upright unit squares and apply the theorems to the ten squares. The upright ones count among the squares with any tilt: one or three or four in all.
+
+(b) Let the parts have widths x and 2 − x, and n ≤ 3 squares in the first one. The bounds are the width, the area, and Theorem 55 with H = 3.
+
+- n = 1: total ≤ x + √(18(2 − x)) ≤ x + 6 − 3x/2 ≤ 6.
+- n = 2: for x ≤ 3/2 total ≤ 2x + √(15(2 − x)) ≤ 5.875; for x ≥ 3/2 total ≤ 3 + √7.5 < 6.
+- n = 3: for x ≤ 1 the three squares have total at most 3x, and the four others at most max(3(2 − x), 3) = 3(2 − x). For 1 ≤ x ≤ 3/2 both parts have total at most 3. For x ≥ 3/2 total ≤ 2x + 4(2 − x) ≤ 5.
+
+(c) Let the parts have heights y and 3 − y. If the part of height y has one square, then total ≤ y + √(12(3 − y)) ≤ y + 6 − y = 6. For two and five, or three and four squares use Theorem 57.
+
+(d) As in Theorem 52, turn the rectangle by t so that the squares are upright, and suppose the total T is above 6. Then for some offset the lines with distance 1 have at least seven hits in both directions, the squares contain at least seven lattice points, and 2T is at most the sum of the chords on all lines. With c = cos t, s = sin t, h = tan(t/2) the turned rectangle has the width 2c + 3s < 3 and the height 3c + 2s < 4. So there are at most three vertical and four horizontal lines. Two vertical and three horizontal lines give only six points. All chords are at most 3/c and 2/c. If there are three vertical lines, the two outer ones have together the length (2c + 3s − 2)/(sc) = (3 − 2h)/c. If there are four horizontal lines, the two outer ones have together (3c + 2s − 3)/(sc) = (2 − 3h)/c. So 2T ≤ (12 − 2h)/c, or (12 − 3h)/c, or (12 − 5h)/c. Since 1/c = (1 + h²)/(1 − h²), the largest one is at most 12 if 12h ≤ 1 + h², which holds for h ≤ 0.0839, that is t ≤ 9.5°. This contradicts T > 6.
+
+*The general bound.* Take the labels of Theorem 39. With paths of at most two squares in G_x and at most three in G_y there would be only six labels. So there is a path of three in G_x or a path of four in G_y. The proof of (13) works for every rectangle, so Σsᵢ²(1 + mᵢ/7) ≤ 6. In the second case add θ = 0.141 times β₁ + β₄ + s₂/u₂ + s₃/u₃ ≤ 3 to the total. With Cauchy's inequality
+
+  T ≤ 3θ + √(6(2(1 − θ)² + 2G + 3)), G = max (1 − θ/u)²/(1 + (u² − 1)/14) ≤ 0.7577,
+
+because 0.7577·u²(1 + (u² − 1)/14) − (u − 0.141)² = (u − 1.325)²(0.054121u² + 0.143422u − 0.011371) + 0.000073u + 0.000081 (rounded coefficients) is positive. This gives T < 6.419. In the first case θ = 0.297 gives T ≤ 2θ + √(6(2(1 − θ)² + (1 − θ/√2)² + 4)) < 6.40. ∎
+
+**What is left.** Two to six tilted squares, at least two of the seven tilted by less than 32°, and no line parallel to a wall that divides them.
+
+**Consequence for ten squares.** If the statement for the 2 × 3 rectangle is true, then in Corollary 57c the case of three and seven squares is settled for all widths x ≥ 1/3.
+
+## Theorem 57 (tilted squares in small groups)
+
+For every k, any number of tilted squares and any tilts. The proof is short, but it uses the largest totals for few squares in a rectangle.
+
+For n ≤ 5 the largest total Gₙ(x) of n squares with any tilts in a 1 × x rectangle is known for all x ≥ 1. This is proved, with a check in Lean, in the repository [stanley-rectangle](https://github.com/RO-BURa/stanley-rectangle) (n = 3 is a theorem of H. Yang; for n = 5 and x < 6/5 it uses f(5) = 2). The values are:
+
+| n | Gₙ(x) |
+|---|---|
+| 1, 2 | 1, min(x, 2) |
+| 3 | x + 1/2 up to x = 3/2, then 2 up to 2, x up to 3, 3 |
+| 4 | 2 up to x = 4/3, x + 2/3 up to 5/3, (x + 3)/2 up to 2, x + 1/2 up to 5/2, 3 up to 3, x up to 4, 4 |
+| 5 | 2x up to x = 6/5, 2 + x/3 up to 3/2, x + 1 up to 2, then 1 + G₄(x − 1) |
+
+For n ≥ 5 and x ≥ n − 3 the same repository proves Gₙ(x) = n − 4 + G₄(x − n + 4).
+
+**Lemma 57a.** All these values are reached by layouts of n upright squares (squares of side 0 are allowed).
+
+*Proof.* Let the rectangle be [0, x] × [0, 1].
+
+- n = 2: sides 1 and min(x, 2) − 1 side by side. n = 3: for x ≤ 3/2 two squares of side 1/2 above each other and one of side x − 1/2; for 3/2 ≤ x ≤ 2 sides 1, 1/2, 1/2; for x ≥ 2 three squares in a row.
+- n = 4: for x ≤ 4/3 four squares of side 1/2. For 4/3 ≤ x ≤ 5/3 sides 2/3, 1/3, 1/3 in a part of length 2/3, and one of side x − 2/3. For x ≥ 5/3 a unit square and the layout for n = 3 in the remaining (x − 1) × 1 rectangle.
+- n = 5: for x ≤ 6/5 two squares of side x/2 in one row and three of side x/3 in the next. For 6/5 ≤ x ≤ 3/2 two of side 1 − x/3 and three of side x/3. For 3/2 ≤ x ≤ 2 four of side 1/2 and one of side x − 1. For x ≥ 2 a unit square and the layout for n = 4. In the same way for n > 5 and x ≥ n − 3. ∎
+
+(`rect/layouts.py` checks the layouts for n ≤ 5 at 3,005 values with exact fractions.)
+
+**Theorem 57.** Let k² + 1 squares with disjoint interiors and any tilts lie in the unit square. Let R₁, …, R_m be rectangles in the unit square with sides parallel to the walls and disjoint interiors, such that
+
+- every one of the squares lies in one of the Rⱼ or does not meet its interior,
+- every tilted square lies in one of the Rⱼ,
+- every Rⱼ contains at most five of the squares, or n of them and its long side is at least n − 3 times its short side.
+
+Then total ≤ k.
+
+*Proof.* Replace the squares in every Rⱼ by the upright layout of Lemma 57a with the same number of squares. The total does not decrease. Now all squares are upright, and total ≤ k by Theorem 1. ∎
+
+The same proof works for any rectangle instead of the unit square and any number of squares: the total is at most the largest total for upright squares. For seven squares in a 2 × 3 rectangle this is 6 (Theorem 1, with three unit squares beside it).
+
+**Consequence.** Call a rectangle with sides parallel to the walls *clean* if it cuts no square, that is, every square lies in it or does not meet its interior. The intersection of two clean rectangles is clean. In a counterexample one of these holds:
+
+- some tilted square lies in no clean rectangle with at most five squares, or
+- there are two tilted squares P and Q whose smallest clean rectangles R(P) and R(Q) both have at most five squares and overlap in a common corner region: the intersection contains exactly one corner of each.
+
+*Proof.* Suppose the first one fails, and take the smallest clean rectangles R(P) for all tilted squares P. If all of them are nested or have disjoint interiors, the largest ones satisfy the conditions of Theorem 57. Otherwise there are R(P) and R(Q) that overlap without being nested. Let I be the intersection. If I reaches from one side of R(P) to the opposite side, it cuts R(P) into I and one or two other rectangles, which are clean too, and P lies in one of them. So R(P) was not the smallest one. The same holds for Q. Two rectangles that overlap, are not nested, and whose intersection does not reach across either of them overlap at a corner. ∎
+
+The known packing of 17 squares for k = 4 is of the first kind: its tilted square lies in a group of nine squares in a 2 × 4 rectangle.
+
+**Corollary 57b (cuts).** Lines are parallel to a wall and meet no interior. Ten squares in the unit square have total at most 3 if a line divides them into five and five, or if a line divides them and the part with more squares is divided again by a line inside this part. Seven squares in a 2 × 3 rectangle have total at most 6 if any line divides them.
+
+*Proof.* If one of the parts of the unit square has one or two squares, use Theorem 54. If the second line is parallel to the first one, use Corollary 55a. For the 2 × 3 rectangle and a part with one square see Theorem 56. In all other cases every part has at most five squares, and Theorem 57 applies, except for 3 | 7 where the seven are divided into one and six.
+
+In this case let x be the width of the part with three squares, h the height of the part with one square, and W = 1 − x. For x ≥ 3/7 see the proof of Corollary 57c. For 1/3 ≤ x < 3/7 the three have total at most 1 by Theorem 55, and the seven at most h + √(6W(1 − h)) ≤ 1 + 6W/4. So total ≤ 2 + 3(1 − x)/2 ≤ 3. For x < 1/3 the three have total at most 3x, and h + √(6W(1 − h)) decreases in h, since √(6W) > 2. So total ≤ 3x + √(6(1 − x)), which increases for x ≤ 1/3 and is 3 at x = 1/3. ∎
+
+**Corollary 57c (one line).** Let a line parallel to a wall divide a counterexample into two parts. Then the parts have three and seven, or four and six squares. The larger part cannot be divided again by a line parallel to a wall. The width x of the smaller part satisfies
+
+| squares | x between |
+|---|---|
+| 3 and 7 | 2/9 and 3/7 |
+| 4 and 6 | 0.2034 and 0.4853, x ≠ 1/3 |
+
+*Proof.* The larger part, with m squares, has total at most √(m(1 − x)). For 3 and 7: if x ≤ 2/9, then total ≤ 3x + √(7(1 − x)) ≤ 3. If 3/7 ≤ x ≤ 1/2, it is at most 1 + 2. If x ≥ 1/2, it is at most 2x + √(7(1 − x)) ≤ 2.875. For 4 and 6: if x ≤ 0.2034, then 4x + √(6(1 − x)) ≤ 3. For x = 1/3 the bound is 1 + 2. For 2/5 ≤ x ≤ 1/2 it is 1 + x/2 + √(6(1 − x)), and this is at most 3 for x ≥ 6√2 − 8 = 0.4852…. For 1/2 ≤ x ≤ 3/4 it is (1 + 3x)/2 or 1 + 2x/3 plus the same root, which decreases and is 2.99 at x = 1/2. For x ≥ 0.714 the areas are enough. ∎

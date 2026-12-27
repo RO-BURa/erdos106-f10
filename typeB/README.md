@@ -1,6 +1,6 @@
 # Type (B): the complete list and the test
 
-For Theorems 45 to 48 in `PROOFS.md`. All computations use floating point.
+For Theorems 45 to 49 in `PROOFS.md`. All computations use floating point.
 
 ```
 g++ -O3 -march=native -DK_=3 -o blist blist.cpp && ./blist 600 list_k3.txt      # 90 s: all order graphs with total k^2
@@ -9,7 +9,7 @@ python3 stage2.py 3 families_k3.txt 20000                                       
 python3 inlist.py 3 list_k3.txt 500 2                                           # independent check that nothing is missing
 ```
 
-The proof for whole families (Theorem 48), about 85 minutes on two cores:
+The proof for whole families (Theorem 48), about 100 minutes on two cores:
 
 ```
 python3 families.py 3 families_k3.txt 40000 0 2     # and the same with 1 2 at the same time

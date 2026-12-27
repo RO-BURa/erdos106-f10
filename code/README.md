@@ -24,6 +24,8 @@ Numerical searches in floating point. They need Python 3 with numpy and scipy an
 | `walls.py` | random tests of Theorems 9, 11 and 24, and the constants in Theorem 25; about a minute |
 | `pairs.py` | random test of Theorem 26 and its constants; about a minute |
 | `cover.py`, `middle.py` | random tests of Theorem 40: covers by paths, and the bound itself; some minutes, needs scipy |
+| `few.py` | random test of Theorem 53 for five to eight squares; a few minutes, needs scipy |
+| `strip.py` | random tests of Theorem 55: the inequality for pairs, a search, and real stacks; some minutes, needs scipy |
 | `shapes.py` | the tables of labels of Theorem 39, and the largest total that line sums, one path of four per axis and the areas allow when all tilts are 0; some minutes, floating point |
 | `free_corners.py` | random test of Lemma 38b with 60,000 pairs of tilted squares; needs shapely, a few minutes |
 | `corner_sum.py` | the inequalities in two variables for Theorem 38, on whole rectangles; under a minute. Unlike the other files this one is part of a proof |

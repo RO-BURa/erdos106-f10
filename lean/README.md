@@ -44,4 +44,4 @@ The files in `F10/Chain/`, and `Data`, `S…` and `M…` in `F10/Tilt/`, are gen
 
 The full build takes about 20 minutes on two cores. Some files need up to 3 GB of memory each.
 
-Theorems 4, 6, 7, 11, 12, 12b, 13 and 24 to 48, Proposition 10 and Lemma 8 are not in Lean.
+Theorems 4, 6, 7, 11, 12, 12b, 13 and 24 to 57, Proposition 10 and Lemma 8 are not in Lean.

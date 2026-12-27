@@ -1659,6 +1659,10 @@ because 0.7577·u²(1 + (u² − 1)/14) − (u − 0.141)² = (u − 1.325)²(0.
 
 **What is left.** Two to six tilted squares, at least two of the seven tilted by less than 32°, and no line parallel to a wall that divides them.
 
+**Sizes.** Suppose that seven squares in the 2 × 3 rectangle have total above 6. Then any two of them have sides with sum above 1, any three above 5/3, any four above 2 and any five above 3. So at most one square has side 1/2 or less, and at most two have side 5/9 or less. *Proof.* The other five, four, three or two squares have total at most 2·Gₙ(3/2) = 5, 13/3, 4 or 3, by the exact values from stanley-rectangle that are used in Theorem 57. ∎
+
+**Forces.** For such a packing with the largest total Theorem 59 gives 2F_x + 3F_y > 6. So by Theorem 60 every vertical line meets at least two squares or every horizontal line meets at least two squares.
+
 **Consequence for ten squares.** If the statement for the 2 × 3 rectangle is true, then in Corollary 57c the case of three and seven squares is settled for all widths x ≥ 1/3.
 
 ## Theorem 57 (tilted squares in small groups)
@@ -1732,6 +1736,28 @@ In this case let x be the width of the part with three squares, h the height of 
 
 *Proof.* The larger part, with m squares, has total at most √(m(1 − x)). For 3 and 7: if x ≤ 2/9, then total ≤ 3x + √(7(1 − x)) ≤ 3. If 3/7 ≤ x ≤ 1/2, it is at most 1 + 2. If x ≥ 1/2, it is at most 2x + √(7(1 − x)) ≤ 2.875. For 4 and 6: if x ≤ 0.2034, then 4x + √(6(1 − x)) ≤ 3. For x = 1/3 the bound is 1 + 2. For 2/5 ≤ x ≤ 1/2 it is 1 + x/2 + √(6(1 − x)), and this is at most 3 for x ≥ 6√2 − 8 = 0.4852…. For 1/2 ≤ x ≤ 3/4 it is (1 + 3x)/2 or 1 + 2x/3 plus the same root, which decreases and is 2.99 at x = 1/2. For x ≥ 0.714 the areas are enough. ∎
 
+**Corollary 57e (what is missing for one line).** Consider the three statements
+
+- (a) G₆(70/41) ≤ 3,
+- (b) G₆(4/3) ≤ 8/3, that is, six squares in a 3 × 4 rectangle have total at most 8,
+- (c) G₇(3/2) ≤ 3, that is, seven squares in a 2 × 3 rectangle have total at most 6 (Theorem 56).
+
+If (a) holds, then in the case of four and six squares x < 1/3. If (c) holds, three and seven squares are impossible. If all three hold, then no line parallel to a wall divides a counterexample into two parts.
+
+(a) and (b) are Theorems 13 and 14 of the repository [stanley-rectangle](https://github.com/RO-BURa/stanley-rectangle) (hand proofs and a check of 182 and 3681 cases in exact fractions, not in Lean). So **four and six squares are impossible, and a line parallel to a wall can only divide a counterexample into three and seven squares.** (c) is open.
+
+The proofs of (a) and (b) were read again for this repository. Their case check was repeated, the completeness of the lists of graphs was confirmed with a second program and another SAT solver, and a search for packings that violate the lemmas found none. This is not an outside review.
+
+*Proof.* Gₙ increases, and Gₙ(y)/y decreases, since a 1 × y rectangle with y > y₀ fits in the 1 × y₀ rectangle enlarged by y/y₀. The larger part has total (1 − x)·Gₙ(y) with y = 1/(1 − x).
+
+Let (a) hold. Then G₆(y) ≤ 3 for y ≤ 70/41, and G₆(y) ≤ 123y/70 ≤ (3y + 1)/2 for 70/41 ≤ y ≤ 35/18. The second bound also holds for 5/3 ≤ y ≤ 70/41, since it is at least 3 there. For 1/3 ≤ x ≤ 2/5 the four squares have total at most 3x, so together at most 3x + 3(1 − x) = 3. For 2/5 ≤ x ≤ 0.4853 they have at most 1 + x/2, and y < 35/18, so the six have at most (3 + (1 − x))/2 = 2 − x/2. Together at most 3. So x < 1/3 by Corollary 57c.
+
+Let (b) hold. If x ≤ 1/4, then y ≤ 4/3, and the total is at most 4x + 8(1 − x)/3 = 8/3 + 4x/3 ≤ 3. If 1/4 ≤ x ≤ 1/3, then G₆(y) ≤ 2y, and the total is at most 1 + 2.
+
+Let (c) hold. If x ≤ 1/3, then y ≤ 3/2, and the total is at most 3x + 3(1 − x) = 3. If 1/3 ≤ x ≤ 3/7, then G₇(y) ≤ 2y, and the three squares have at most 1 by Theorem 55. The total is at most 1 + 2. The rest is Corollaries 57b and 57c. ∎
+
+**Six squares in a clean rectangle.** By the same two theorems G₆(y) = 2y for 4/3 ≤ y ≤ 3/2 and G₆(y) = 3 for 3/2 ≤ y ≤ 70/41, and six upright squares of side y/3 or 1/2 reach this. So Corollary 57d (ii) and (iii) also hold for clean rectangles with six squares whose sides have a ratio between 4/3 and 70/41, with the same proof.
+
 ## Theorem 58 (why a tilted square cannot turn back)
 
 By hand, for every k, for rectangles too, and for any number of squares. It describes packings with the largest possible total near a tilted square whose neighbours are upright.
@@ -1789,3 +1815,34 @@ If all sides shrink and nothing else changes, all g decrease at a positive rate,
 **What this gives.** A packing with tilted squares can only be the best one if the forces are balanced *with torque*. This is one more equation for every turning group. Together with Corollary 57d: for f(10) ≤ 3 it is enough to exclude packings of ten squares in the unit square that are reduced and balanced.
 
 **What a search found (no proof).** For ten squares in the unit square a search of about 27 minutes with one to five tilted squares, and free tilts up to 45°, stopped at 218 packings with a tilted square and total above 2.8. Most of them are not balanced, so they are not local maxima. Among those that are balanced up to 0.03 and in which a tilted square is locked with at least five others (Corollary 57d) the largest total was **2.930**. So there may be a real gap below 3, while in a 2 × 4 rectangle all eleven packings found with total above 8 are locked and balanced. (`rect/forces.py`, with examples.)
+
+## Theorem 60 (how many squares every line must meet)
+
+By hand, from Theorem 59, for any number of squares and any tilts. Let ⌈·⌉ mean rounding up.
+
+**Theorem 60.** Let a packing in [0, W] × [0, H] have the largest total for its number of squares, with forces as in Theorem 59. Put p = ⌈F_x⌉ and q = ⌈F_y⌉. Then
+
+- (i) every vertical line x = c, 0 < c < W, meets at least p squares, and every horizontal line at least q squares;
+- (ii) at least p squares touch the left wall and at least p the right wall, at least q the lower wall and at least q the upper wall;
+- (iii) Σuᵢsᵢ ≥ pW and Σuᵢsᵢ ≥ qH, where uᵢ = cos tᵢ + sin tᵢ.
+
+*Proof.* Choose a common point for every contact. Take a vertical line that contains no such point and no side or corner of a square, and add the horizontal components of the forces on all squares and parts of squares left of it. By (1) of Theorem 59 the squares entirely on the left contribute 0. So F_x is the sum, over the squares i that meet the line, of the numbers Rᵢ, where Rᵢ is the horizontal force that acts on i at contact points left of the line. (Forces between two squares cancel if their common point is on the left, and the left wall gives F_x, which equals the force on the right wall.) The forces on i add up to zero, so Rᵢ is at most half the sum of all f·|n_x| on i. Since |n_x| ≤ 1 ≤ 2hᵢ(n), (2) of Theorem 59 gives Rᵢ ≤ Σf·hᵢ(n) = 1. So at least F_x squares meet the line. For the remaining lines, finitely many, move the line a little: a square that meets all lines close to it on one side meets it too, since squares are closed. This is (i).
+
+For (ii) let f be the force between the left wall and a square i. The other forces on i have horizontal components with sum f, so as before 2f ≤ Σf·|n_x| ≤ 2, and f ≤ 1. The forces on this wall add up to F_x.
+
+For (iii) integrate (i) over the line. The box of the square i has side uᵢsᵢ. ∎
+
+**Corollary 60a.** Suppose that at most k² + 1 squares have total > k in the unit square. Then for the packing with the largest total p + q ≥ k + 1. For k = 3 there are, up to a reflection in a diagonal, only these cases:
+
+| | every vertical line meets | every horizontal line meets | squares at the left and at the right wall |
+|---|---|---|---|
+| 1 | at least 2 | at least 2 | at least 2 each |
+| 2 | at least 3 | at least 1 | at least 3 each |
+| 3 | at least 4 | | at least 4 each |
+
+In case 3 the tilted squares have total more than 2.
+
+*Proof.* F_x + F_y is the total by (4) of Theorem 59, so p + q ≥ F_x + F_y > k, and p + q is an integer. In case 2, F_y > 0 since otherwise F_x > 3. In case 3, Σuᵢsᵢ ≥ 4 by (iii), and Σsᵢ ≤ 3.1440 by Corollary 39a. So Σ(uᵢ − 1)sᵢ ≥ 0.856, and uᵢ − 1 ≤ √2 − 1. ∎
+
+In the 2 × 4 rectangle the packing with total 8.0005 has F_x = 3.51 and F_y = 0.24, and every vertical line meets at least four squares.
+

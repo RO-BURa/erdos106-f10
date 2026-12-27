@@ -10,3 +10,4 @@
 | 2 × 3 | 7 | 1 | 6.000000 (tilted square of size 0) |
 | 2 × 3 | 7 | 2, 3, 4, 7, all with tilt ≥ 0.1 | 5.997, 5.991, 5.983, 5.910 |
 | 2 × 4 | 9 | 1 | **8.0005** |
+- `branch/`: branch and bound for seven squares in a 2 × 3 rectangle (floating point).

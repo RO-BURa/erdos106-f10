@@ -1698,14 +1698,24 @@ Then total ≤ k.
 
 The same proof works for any rectangle instead of the unit square and any number of squares: the total is at most the largest total for upright squares. For seven squares in a 2 × 3 rectangle this is 6 (Theorem 1, with three unit squares beside it).
 
-**Consequence.** Call a rectangle with sides parallel to the walls *clean* if it cuts no square, that is, every square lies in it or does not meet its interior. The intersection of two clean rectangles is clean. In a counterexample one of these holds:
+**Reduced counterexamples.** Call a rectangle in the unit square with sides parallel to the walls *clean* if every square lies in it or does not meet its interior. Suppose there are at most k² + 1 squares with total above k. Among the packings with the largest possible total choose one with the fewest tilted squares. (The largest total exists, since squares of side 0 are allowed and the space of packings is compact. Squares of side 0 are left out afterwards.) Call it *reduced*.
 
-- some tilted square lies in no clean rectangle with at most five squares, or
-- there are two tilted squares P and Q whose smallest clean rectangles R(P) and R(Q) both have at most five squares and overlap in a common corner region: the intersection contains exactly one corner of each.
+**Corollary 57d.** If total > k is possible for at most k² + 1 squares, then there is a reduced packing with total > k. It has these properties:
 
-*Proof.* Suppose the first one fails, and take the smallest clean rectangles R(P) for all tilted squares P. If all of them are nested or have disjoint interiors, the largest ones satisfy the conditions of Theorem 57. Otherwise there are R(P) and R(Q) that overlap without being nested. Let I be the intersection. If I reaches from one side of R(P) to the opposite side, it cuts R(P) into I and one or two other rectangles, which are clean too, and P lies in one of them. So R(P) was not the smallest one. The same holds for Q. Two rectangles that overlap, are not nested, and whose intersection does not reach across either of them overlap at a corner. ∎
+- (i) it has at least one tilted square;
+- (ii) **no clean rectangle with at most five squares contains a tilted square**, and none with n squares whose long side is at least n − 3 times its short side;
+- (iii) a clean a × b rectangle, a ≤ b, with n ≤ 5 squares has total exactly a·Gₙ(b/a);
+- (iv) the box of every tilted square is entered in at least two of its four corner triangles by other squares.
 
-The known packing of 17 squares for k = 4 is of the first kind: its tilted square lies in a group of nine squares in a 2 × 4 rectangle.
+*Proof.* (i) is Theorem 1. For (ii) and (iii) replace the squares in a clean rectangle by the upright layout of Lemma 57a. All other squares stay as they are, and the new packing is allowed because the rectangle was clean. Its total is at least the old one, so by the choice it is equal, which is (iii). If there was a tilted square in the rectangle, there are now fewer tilted squares, a contradiction.
+
+(iv) By Lemma 19 every other square meets at most one of the open corner triangles of the box of a tilted square P. Suppose that at most one of these triangles is met at all. Choose the side of P at this triangle and replace P by the square P′ of Theorem 16. It is upright, has the same side, lies in the box and does not meet the triangle. So it is disjoint from all other squares. The total is the same and there are fewer tilted squares, a contradiction. ∎
+
+**So for f(10) ≤ 3 it is enough to exclude reduced packings.** In them every tilted square is locked with at least five others: the smallest clean rectangle around it contains between six and ten squares. The conditions of all earlier theorems also hold for them, for example at least five squares are tilted by less than 32° (Theorem 51).
+
+The known packing of 17 squares for k = 4 agrees with (ii): its tilted square lies in a group of nine squares in a 2 × 4 rectangle.
+
+*What more values of Gₙ would give.* Suppose that for some n and all x ≥ 1 the value Gₙ(x) is reached by an upright layout. Then (ii) also holds for clean rectangles with n squares, with the same proof. If this were true for n = 6, 7, 8 and 9 (for the ratios that occur in the unit square), then only packings would be left in which the smallest clean rectangle around every tilted square contains all ten squares. For n = 9 it is false in a 1 × 2 rectangle.
 
 **Corollary 57b (cuts).** Lines are parallel to a wall and meet no interior. Ten squares in the unit square have total at most 3 if a line divides them into five and five, or if a line divides them and the part with more squares is divided again by a line inside this part. Seven squares in a 2 × 3 rectangle have total at most 6 if any line divides them.
 
@@ -1721,3 +1731,61 @@ In this case let x be the width of the part with three squares, h the height of 
 | 4 and 6 | 0.2034 and 0.4853, x ≠ 1/3 |
 
 *Proof.* The larger part, with m squares, has total at most √(m(1 − x)). For 3 and 7: if x ≤ 2/9, then total ≤ 3x + √(7(1 − x)) ≤ 3. If 3/7 ≤ x ≤ 1/2, it is at most 1 + 2. If x ≥ 1/2, it is at most 2x + √(7(1 − x)) ≤ 2.875. For 4 and 6: if x ≤ 0.2034, then 4x + √(6(1 − x)) ≤ 3. For x = 1/3 the bound is 1 + 2. For 2/5 ≤ x ≤ 1/2 it is 1 + x/2 + √(6(1 − x)), and this is at most 3 for x ≥ 6√2 − 8 = 0.4852…. For 1/2 ≤ x ≤ 3/4 it is (1 + 3x)/2 or 1 + 2x/3 plus the same root, which decreases and is 2.99 at x = 1/2. For x ≥ 0.714 the areas are enough. ∎
+
+## Theorem 58 (why a tilted square cannot turn back)
+
+By hand, for every k, for rectangles too, and for any number of squares. It describes packings with the largest possible total near a tilted square whose neighbours are upright.
+
+Let P be a square with side K, centre z₀ and tilt t, 0 < t < 45°, c = cos t, s = sin t (for a tilt in the other direction reflect everything). Number its sides so that the outer normals are n₁ = (c, s), n₂ = (−s, c), n₃ = −n₁, n₄ = −n₂. On side j measure positions e from the middle of the side, positive in the direction counterclockwise around P, so −K/2 ≤ e ≤ K/2. Say that a neighbour *presses* side j at e if one of its corners lies on this side at the position e, and let e_j be the largest such position (e_j = −∞ if no corner lies on side j).
+
+**Theorem 58.** Let a packing have the largest total for its number of squares, and let P be a tilted square of it that touches only upright squares and walls. Then one of these holds:
+
+- (A) two opposite sides are pressed, with e₁ + e₃ ≥ 0 or e₂ + e₄ ≥ 0;
+- (B) some side is pressed at a position e ≥ (K/2)·tan(45° − t), that is at a distance of at most K·s/(c + s) from its end.
+
+*Proof.* Suppose neither holds. We turn P clockwise by a small angle δ, so towards the upright position, and move its centre by δd for a suitable vector d. We show that then P touches nothing any more. So P can grow, and the total was not the largest one.
+
+A square or wall Q that touches P is separated from P by the line of a side of Q or of a side of P. In the first case this line is parallel to an axis, because Q is upright. The half width of P in the directions of the axes is K(c + s)/2. It changes by −δK(c − s)/2 + O(δ²). So Q is still disjoint from P, with a gap of order δ, if
+
+  (58.1) |d_x| < K(c − s)/2 and |d_y| < K(c − s)/2.
+
+In the second case, if no line of the first kind separates them, a corner of Q lies on a side j of P, at the position e: Q is upright and P is not, so they do not touch along a segment. The corner is the point z₀ + (K/2)n_j + eτ_j, where τ_j is n_j turned by 90° counterclockwise. After the turn the normal is n_j − δτ_j + O(δ²). So the corner has the distance K/2 − δe − δ(n_j·d) + O(δ²) from the new centre in the direction of the new normal. There is a gap of order δ if
+
+  (58.2) n_j·d < −e.
+
+Write d = αn₁ + βn₂. Then (58.2) for all pressed sides says e₃ < α < −e₁ and e₄ < β < −e₂. Since (A) does not hold, both intervals are not empty. The square |α|, |β| < w with w = K(c − s)/(2(c + s)) = (K/2)tan(45° − t) lies in the region (58.1). Since (B) does not hold, all e_j are below w, so both intervals meet (−w, w): if e₃ < −e₁, e₃ < w and −e₁ > −w, then (e₃, −e₁) and (−w, w) have a common point. So there is a d that satisfies all conditions. Squares that do not touch P stay away from it for small δ. ∎
+
+**Example.** In the packings of nine squares in a 2 × 4 rectangle with total 8.0005 the tilted square has K = 0.560 and t = 0.141. Two adjacent sides are pressed, one at 0.435K and the other one at −0.016K. Here (K/2)tan(45° − t) = 0.376K. So this is case (B): one neighbour holds P close to the end of a side. (The packing is in `rect/packings_2x4.txt`.)
+
+**What (B) looks like.** Let side 1 be pressed at the distance a ≤ K·s/(c + s) from its upper end, which is the highest corner of P. Then the corner of the neighbour lies only a·c ≤ K·sc/(c + s) below the top of P. So P stands under a small step: to the right of the highest corner of P the ceiling is lower by at most this amount, about K·t for small t.
+
+**For reduced packings** (Corollary 57d) this adds to (iv): if a tilted square touches only upright squares and walls, then not only is its box entered at two corners, but it is held as in (A) or (B). Theorem 59 is the general statement, for tilted squares that touch each other too.
+
+## Theorem 59 (balance of forces)
+
+By hand, for any number of squares and any tilts, in a rectangle [0, W] × [0, H]. This is the first order condition for the largest total, written as a balance of forces between touching squares.
+
+**Setting.** Take a packing with sides sᵢ > 0, centres zᵢ and tilts tᵢ. For a unit vector n let hᵢ(n) = (|cos ψ| + |sin ψ|)/2, where ψ is the angle between n and a side of the square i. So the square reaches the distance sᵢhᵢ(n) from its centre in the direction n. For every pair of touching squares choose one line that separates them and contains a side of one of them, and let n be its unit normal from i to j. The *contacts* are these pairs with their normals, and all pairs of a square and a wall that it touches, with n = (±1, 0), (0, ±1). A *turning group* is a connected set of tilted squares, where two squares are joined if they touch and have the same tilt (up to multiples of 90°).
+
+**Theorem 59.** Let the packing have the largest total T for its number of squares. Then for every choice of the separating lines there are numbers f ≥ 0, one for every contact (*forces*), such that
+
+- (1) for every square the forces add up to zero: Σ ±f·n = 0, with + if n points away from the square;
+- (2) for every square i: Σf·hᵢ(n) = 1, the sum over its contacts;
+- (3) for every turning group the torque is zero: if g is the function in (59.1) for a contact, then Σf·∂g/∂t = 0, where all squares of the group turn together by t;
+- (4) T = W·F_x + H·F_y, where F_x is the total force on the right wall and F_y the one on the upper wall.
+
+*Proof.* The contacts are the inequalities
+
+  (59.1) g = sᵢhᵢ(n) + sⱼhⱼ(n) − n·(zⱼ − zᵢ) ≤ 0, and for a wall g = sᵢhᵢ(n) + n·zᵢ − b ≤ 0,
+
+with b = W, 0, H, 0. All are equalities in the packing. If n belongs to a side of a tilted square, it turns with this square. Consider the variables zᵢ, sᵢ and one angle for every turning group. Every small change of them that keeps all inequalities (59.1) gives a packing again, since squares that do not touch stay apart. So Σsᵢ is largest at the given point under the constraints g ≤ 0.
+
+The functions g are smooth there. The function hᵢ(n) has a corner only if n is parallel to a side of the square i. If n belongs to i itself, the angle does not change. If n belongs to another tilted square j, then i and j have the same tilt and touch, so they turn together. If i is upright, then either n belongs to an upright square or a wall and stays fixed, or n belongs to a tilted square and is not parallel to an axis.
+
+If all sides shrink and nothing else changes, all g decrease at a positive rate, since hᵢ ≥ 1/2. So the constraint qualification of Mangasarian and Fromovitz holds, and by the theorem of Karush, Kuhn and Tucker there are f ≥ 0 with ∇Σsᵢ = Σf·∇g. The derivatives with respect to zᵢ, sᵢ and the angles are (1), (2) and (3). For (4) multiply the equations g = 0 by f and add them. The terms with zᵢ cancel by (1), the terms with sᵢ give Σsᵢ by (2), and the walls give Σf·b = W·F_x + H·F_y. ∎
+
+**Example.** For the nine squares in the 2 × 4 rectangle with total 8.0005 such forces exist: the equations hold up to 0.0001 for the rounded packing, and (4) gives 8.00052.
+
+**What this gives.** A packing with tilted squares can only be the best one if the forces are balanced *with torque*. This is one more equation for every turning group. Together with Corollary 57d: for f(10) ≤ 3 it is enough to exclude packings of ten squares in the unit square that are reduced and balanced.
+
+**What a search found (no proof).** For ten squares in the unit square a search of about 27 minutes with one to five tilted squares, and free tilts up to 45°, stopped at 218 packings with a tilted square and total above 2.8. Most of them are not balanced, so they are not local maxima. Among those that are balanced up to 0.03 and in which a tilted square is locked with at least five others (Corollary 57d) the largest total was **2.930**. So there may be a real gap below 3, while in a 2 × 4 rectangle all eleven packings found with total above 8 are locked and balanced. (`rect/forces.py`, with examples.)

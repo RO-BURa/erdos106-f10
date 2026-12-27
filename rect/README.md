@@ -1,6 +1,7 @@
-# Rectangles (Theorems 56 and 57)
+# Rectangles (Theorems 56 to 59)
 
 - `layouts.py`: checks the upright layouts of Lemma 57a with exact fractions, standard library only. A second.
+- `forces.py`: looks for balanced forces in a given packing (Theorem 59). Examples: `python3 forces.py 2 4 packings_2x4.txt` (balanced) and `python3 forces.py 3 3 packings_3x3.txt` (not balanced).
 - `rect.cpp`: numerical search for packings with a large total in a rectangle, with free tilts. It proves nothing. Results of one to two minutes each:
 
 | rectangle | squares | tilted | best total found |

@@ -16,6 +16,8 @@ Any eight upright squares have total at most 8/3. So with two tilted squares a t
 
 ## The remaining step
 
+**It is enough to look at reduced packings (Corollary 57d).** If there is a counterexample, there is one with these properties: every rectangle parallel to the walls that contains a tilted square and cuts no square contains at least six squares, and the box of every tilted square is entered at two or more of its corners. If a line divides such a packing into four and six squares, the four are upright. If a tilted square touches only upright squares and walls, corners of its neighbours press two opposite sides of it, or one side close to its end (Theorem 58). In general there must be contact forces that are balanced, with torque, for every group of parallel tilted squares (Theorem 59). In a search the best packing that is locked and balanced had total 2.930. So there may be a gap below 3, and then an estimate for balanced packings that loses a little could be enough. Such an estimate is missing.
+
 One tilted square is settled: by Theorem 37 the total is at most 3. **Open are two or more tilted squares when not all tilts are very small.** The bounds there are 3.0770 for two, 3.1089 for three, 3.1345 for four, and 3.1440 for any number.
 
 What is known about a counterexample with any tilts:
